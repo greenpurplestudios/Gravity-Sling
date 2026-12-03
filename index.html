@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -16,6 +16,8 @@
   --mono:'JetBrains Mono','SFMono-Regular','Consolas','Courier New',monospace;
   --team:var(--gold);
 }
+html[lang="ar"]{--sans:'Segoe UI','Noto Sans Arabic','Geeza Pro','Tahoma',system-ui,sans-serif;--mono:'Segoe UI','Noto Sans Arabic','Geeza Pro','Tahoma',system-ui,sans-serif}
+html[lang="ar"] *{letter-spacing:0 !important}
 *{box-sizing:border-box;border-radius:0 !important;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--sans);overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body{height:100vh;height:100dvh;position:fixed;inset:0;width:100%}
@@ -32,14 +34,23 @@ button:active{transform:translateY(1px)}
 .btn-gold:hover{background:#FFC929}
 .btn-purple{background:var(--purple);border-color:var(--purple);color:#fff}
 .btn-ghost{background:transparent}
+.lang-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 10px;font-size:12px;letter-spacing:.06em;background:rgba(17,22,37,.92);border:1px solid var(--line2);color:var(--muted);text-transform:none;white-space:nowrap;pointer-events:auto;font-family:var(--sans)}
+.lang-btn b{font-weight:800;color:var(--muted)}
+.lang-btn b.on{color:#07090F;background:var(--gold);padding:2px 5px}
+.lang-btn i{font-style:normal;color:var(--dim)}
 .corner{position:relative}
 .corner::before,.corner::after{content:"";position:absolute;width:10px;height:10px;border-color:var(--team);border-style:solid;pointer-events:none}
 .corner::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
 .corner::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
-h1{font-weight:900;letter-spacing:.04em;line-height:1.02}
+h1{font-weight:900;letter-spacing:.04em;line-height:1.08}
 .title-xl{font-size:clamp(28px,7.2vw,54px)}
-.sub{color:var(--muted);font-size:13px;letter-spacing:.06em}
+.sub{color:var(--muted);font-size:13px;letter-spacing:.06em;line-height:1.5}
 .gold{color:var(--gold)} .purple{color:var(--purple)} .green{color:var(--green)} .red{color:var(--red)}
+.crew{display:flex;flex-wrap:wrap;gap:6px}
+.crew span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;padding:4px 8px;border:1px solid var(--line2);background:#0B0F1A;color:var(--text)}
+.crew span.pilot{border-color:var(--gold);color:var(--gold)}
+.crew span.mem{border-color:var(--team);color:var(--team)}
+.row-between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 
 /* ===== SELECTOR ===== */
 #screen-select{gap:18px;align-items:center}
@@ -51,7 +62,7 @@ h1{font-weight:900;letter-spacing:.04em;line-height:1.02}
 .team-card .stripe{height:4px;margin:-14px -14px 4px}
 .team-card .qr{background:#fff;padding:8px;align-self:center;width:156px;height:156px;display:flex;align-items:center;justify-content:center}
 .team-card .qr canvas{width:140px;height:140px;image-rendering:pixelated}
-.team-card .url{font-family:var(--mono);font-size:10.5px;color:var(--muted);word-break:break-all;text-align:center}
+.team-card .url{font-family:var(--mono);font-size:10.5px;color:var(--muted);word-break:break-all;text-align:center;direction:ltr}
 .board-link{border:1px solid var(--purple);background:#120E22;padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 
 /* ===== BRIEF ===== */
@@ -59,8 +70,8 @@ h1{font-weight:900;letter-spacing:.04em;line-height:1.02}
 .brief{width:100%;max-width:560px;border:1px solid var(--line);background:var(--panel);padding:22px;display:flex;flex-direction:column;gap:14px}
 .brief .stripe{height:4px;background:var(--team);margin:-22px -22px 6px}
 .brief ul{list-style:none;display:flex;flex-direction:column;gap:8px}
-.brief li{font-size:14px;line-height:1.45;color:#C9CFDF;padding-left:18px;position:relative}
-.brief li::before{content:"";position:absolute;left:2px;top:7px;width:7px;height:7px;background:var(--team)}
+.brief li{font-size:14px;line-height:1.5;color:#C9CFDF;padding-inline-start:18px;position:relative}
+.brief li::before{content:"";position:absolute;inset-inline-start:2px;top:7px;width:7px;height:7px;background:var(--team)}
 .hop-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 .hop-strip div{border:1px solid var(--line2);padding:8px 4px;text-align:center;font-family:var(--mono);font-size:10px;color:var(--muted)}
 .hop-strip b{display:block;color:var(--text);font-size:12px;margin-bottom:2px}
@@ -68,28 +79,31 @@ h1{font-weight:900;letter-spacing:.04em;line-height:1.02}
 /* ===== GAME ===== */
 #screen-game{padding:0;overflow:hidden}
 #cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
-.hud-top{position:absolute;left:0;right:0;top:0;padding:max(8px,env(safe-area-inset-top)) 10px 8px;display:flex;gap:8px;align-items:stretch;pointer-events:none;background:linear-gradient(180deg,rgba(7,9,15,.96),rgba(7,9,15,.0))}
-.hud-box{background:rgba(17,22,37,.92);border:1px solid var(--line);padding:6px 9px;pointer-events:auto;display:flex;flex-direction:column;justify-content:center;min-height:44px}
-.hud-box .k{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--muted)}
+.hud-top{position:absolute;left:0;right:0;top:0;padding:max(8px,env(safe-area-inset-top)) 8px 8px;display:flex;gap:5px;align-items:stretch;pointer-events:none;background:linear-gradient(180deg,rgba(7,9,15,.96),rgba(7,9,15,.0))}
+.hud-box{background:rgba(17,22,37,.92);border:1px solid var(--line);padding:5px 7px;pointer-events:auto;display:flex;flex-direction:column;justify-content:center;min-height:44px;min-width:0}
+.hud-box .k{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--muted);white-space:nowrap}
 .hud-box .v{font-family:var(--mono);font-size:14px;font-weight:700;white-space:nowrap}
-.team-badge{border-left:4px solid var(--team)}
+.team-badge{border-inline-start:4px solid var(--team)}
 .team-badge .v{color:var(--team);font-family:var(--sans);font-weight:900;letter-spacing:.06em;font-size:13px}
-.pips{display:flex;gap:4px;margin-top:3px}
-.pips i{width:14px;height:8px;background:var(--green);display:block}
+.pips{display:flex;gap:3px;margin-top:3px}
+.pips i{width:9px;height:8px;background:var(--green);display:block}
 .pips i.used{background:transparent;border:1px solid var(--red)}
 .hud-spacer{flex:1}
-.icon-btn{width:44px;min-height:44px;padding:0;font-size:18px;display:flex;align-items:center;justify-content:center;pointer-events:auto;background:rgba(17,22,37,.92)}
-.hop-label{position:absolute;left:50%;transform:translateX(-50%);top:calc(max(8px,env(safe-area-inset-top)) + 54px);font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--text);background:rgba(17,22,37,.88);border:1px solid var(--line);padding:5px 10px;white-space:nowrap;pointer-events:none}
+.icon-btn{width:40px;min-height:44px;padding:0;font-size:17px;display:flex;align-items:center;justify-content:center;pointer-events:auto;background:rgba(17,22,37,.92)}
+.hud-top .lang-btn{padding:0 7px;font-size:11px;gap:3px}
+.hop-label{position:absolute;left:50%;transform:translateX(-50%);top:calc(max(8px,env(safe-area-inset-top)) + 54px);text-align:center;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:3px;max-width:calc(100% - 16px)}
+.hop-label .cockpit{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#07090F;background:var(--gold);padding:3px 9px;font-weight:700;white-space:nowrap}
+.hop-label .hop{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--text);background:rgba(17,22,37,.88);border:1px solid var(--line);padding:4px 10px;white-space:nowrap}
 .hop-label b{color:var(--gold)}
 .hud-bottom{position:absolute;left:0;right:0;bottom:0;padding:8px 10px max(10px,env(safe-area-inset-bottom));display:flex;gap:6px;pointer-events:none;background:linear-gradient(0deg,rgba(7,9,15,.96),rgba(7,9,15,0))}
 .hud-bottom .hud-box{flex:1;min-width:0}
-.hud-bottom .v{font-size:16px}
+.hud-bottom .v{font-size:15px;overflow:hidden;text-overflow:ellipsis}
 .status-line{position:absolute;left:10px;right:10px;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 62px);text-align:center;pointer-events:none}
-.status-line span{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;padding:5px 10px;background:rgba(17,22,37,.9);border:1px solid var(--line);color:var(--muted)}
+.status-line span{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;padding:5px 10px;background:rgba(17,22,37,.9);border:1px solid var(--line);color:var(--muted)}
 .status-line span.ok{color:var(--green);border-color:var(--green)}
 .status-line span.warn{color:var(--red);border-color:var(--red)}
 .status-line span.purple{color:var(--purple);border-color:var(--purple)}
-.toast{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);background:rgba(11,15,26,.95);border:1px solid var(--green);padding:14px 20px;text-align:center;pointer-events:none;min-width:240px}
+.toast{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);background:rgba(11,15,26,.95);border:1px solid var(--green);padding:14px 20px;text-align:center;pointer-events:none;min-width:240px;max-width:calc(100% - 24px)}
 .toast .t1{font-weight:900;letter-spacing:.1em;color:var(--green);font-size:18px}
 .toast .t2{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.1em}
 .toast.fail{border-color:var(--red)} .toast.fail .t1{color:var(--red)}
@@ -98,39 +112,41 @@ h1{font-weight:900;letter-spacing:.04em;line-height:1.02}
 
 /* ===== MODALS / OVERLAYS ===== */
 .overlay{position:absolute;inset:0;background:rgba(4,6,11,.82);display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom));z-index:20;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
-.classified{width:100%;max-width:480px;background:#0D0A06;border:2px solid var(--gold);padding:0;box-shadow:0 0 0 6px rgba(245,183,0,.08)}
+.classified{width:100%;max-width:480px;background:#0D0A06;border:2px solid var(--gold);padding:0;box-shadow:0 0 0 6px rgba(245,183,0,.08);max-height:100%;overflow-y:auto}
 .classified .hdr{background:repeating-linear-gradient(-45deg,var(--gold) 0 14px,#0D0A06 14px 28px);height:16px}
 .classified .body{padding:20px;display:flex;flex-direction:column;gap:14px}
-.classified .stamp{align-self:flex-start;border:2px solid var(--red);color:var(--red);font-weight:900;letter-spacing:.2em;padding:4px 10px;font-size:13px;transform:rotate(-3deg)}
-.classified p{font-size:16px;line-height:1.5}
+.classified .stamp{border:2px solid var(--red);color:var(--red);font-weight:900;letter-spacing:.2em;padding:4px 10px;font-size:13px;transform:rotate(-3deg)}
+.classified p{font-size:16px;line-height:1.6}
 .classified .warn{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.1em}
 
 .tx{width:100%;max-width:560px;background:var(--panel);border:1px solid var(--line2);display:flex;flex-direction:column;max-height:100%;overflow:hidden}
-.tx-head{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#0B0F1A;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--muted)}
+.tx-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:#0B0F1A;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--muted)}
 .tx-head .live{color:var(--red);display:flex;align-items:center;gap:6px}
 .tx-head .live::before{content:"";width:8px;height:8px;background:var(--red);animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
 .tx-accent{height:3px;background:var(--txc,var(--gold))}
 .tx-body{padding:14px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;touch-action:pan-y}
+.tx-log{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--red);border:1px solid rgba(239,68,68,.5);background:rgba(239,68,68,.08);padding:7px 10px}
 .tx-who{display:flex;gap:12px;align-items:center}
 .tx-who svg{width:62px;height:62px;flex:none;border:1px solid var(--line2);background:#090C15}
-.tx-who .name{font-weight:900;letter-spacing:.06em;font-size:16px}
+.tx-who .name{font-weight:900;letter-spacing:.06em;font-size:17px}
 .tx-who .role{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.1em;margin-top:2px}
 .tx-sys{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--text);border:1px dashed var(--line2);padding:8px 10px;text-align:center}
 .tx-tel{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
-.tx-tel>div{padding:7px 8px;border-right:1px solid var(--line)}
-.tx-tel>div:last-child{border-right:0}
+.tx-tel>div{padding:7px 8px;border-inline-end:1px solid var(--line)}
+.tx-tel>div:last-child{border-inline-end:0}
 .tx-tel .k{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--muted)}
 .tx-tel .v{font-family:var(--mono);font-size:13px;font-weight:700;margin-top:2px}
 .tx-sbi{display:flex;flex-direction:column;border:1px solid var(--line)}
-.tx-sbi>div{display:grid;grid-template-columns:86px 1fr;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.4}
+.tx-sbi>div{display:grid;grid-template-columns:90px 1fr;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.45}
 .tx-sbi>div:last-child{border-bottom:0}
-.tx-sbi b{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--txc,var(--gold));padding:7px 8px;border-right:1px solid var(--line);background:#0B0F1A}
+.tx-sbi b{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--txc,var(--gold));padding:7px 8px;border-inline-end:1px solid var(--line);background:#0B0F1A}
 .tx-sbi span{padding:7px 9px;color:#C9CFDF}
-.tx-msg{font-size:16px;line-height:1.55;min-height:3em;border-left:3px solid var(--txc,var(--gold));padding:4px 0 4px 12px}
-.tx-msg .cursor{display:inline-block;width:8px;height:1em;background:var(--txc,var(--gold));vertical-align:-2px;animation:blink .7s steps(2) infinite;margin-left:2px}
+html[lang="ar"] .tx-sbi b{font-size:11px}
+.tx-msg{font-size:16px;line-height:1.6;min-height:3em;border-inline-start:3px solid var(--txc,var(--gold));padding-block:4px;padding-inline:12px 0}
+.tx-msg .cursor{display:inline-block;width:8px;height:1em;background:var(--txc,var(--gold));vertical-align:-2px;animation:blink .7s steps(2) infinite;margin-inline-start:2px}
 .tx-foot{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border-top:1px solid var(--line);background:#0B0F1A}
-.tx-foot .pips i{width:18px;height:10px}
+.tx-foot .pips i{width:14px;height:10px}
 
 /* ===== RESULT ===== */
 #screen-result{align-items:center;justify-content:flex-start;background:var(--bg)}
@@ -139,33 +155,36 @@ h1{font-weight:900;letter-spacing:.04em;line-height:1.02}
 .res-top{background:var(--team);color:#07090F;padding:16px 18px}
 .res-top .k{font-family:var(--mono);font-size:11px;letter-spacing:.18em;font-weight:700;opacity:.8}
 .res-top h1{font-size:clamp(26px,8vw,40px);margin-top:4px}
+.res-crew{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.res-crew span{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;border:1.5px solid #07090F;padding:3px 8px}
 .res-stage{padding:18px;border-bottom:1px solid var(--line);text-align:center}
 .res-stage .k{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--muted)}
-.res-stage .v{font-size:clamp(20px,6vw,28px);font-weight:900;margin-top:6px;letter-spacing:.03em;line-height:1.2}
+.res-stage .v{font-size:clamp(20px,6vw,28px);font-weight:900;margin-top:6px;letter-spacing:.03em;line-height:1.25}
 .res-track{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:0 18px 18px}
 .res-track>div{height:34px;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--dim)}
 .res-track>div.on{background:var(--green);border-color:var(--green);color:#07090F;font-weight:700}
 .res-track>div.stop{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
 .res-stats{display:grid;grid-template-columns:1fr 1fr}
-.res-stats>div{padding:16px;text-align:center;border-right:1px solid var(--line)}
-.res-stats>div:last-child{border-right:0}
+.res-stats>div{padding:16px;text-align:center;border-inline-end:1px solid var(--line)}
+.res-stats>div:last-child{border-inline-end:0}
 .res-stats .k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted)}
-.res-stats .v{font-family:var(--mono);font-size:32px;font-weight:700;margin-top:4px}
-.reveal-btn{position:relative;overflow:hidden;width:100%;padding:16px;font-size:13px;border:1px dashed var(--line2);background:#0B0F1A;color:var(--muted);touch-action:none}
-.reveal-btn .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(139,92,246,.35)}
+.res-stats .v{font-family:var(--mono);font-size:32px;font-weight:700;margin-top:4px;direction:ltr}
+.reveal-btn{position:relative;overflow:hidden;width:100%;padding:16px;font-size:13px;border:1px dashed var(--line2);background:#0B0F1A;color:var(--muted);touch-action:none;line-height:1.5}
+.reveal-btn .fill{position:absolute;inset-inline-start:0;top:0;bottom:0;width:0;background:rgba(139,92,246,.35)}
 .reveal-btn span{position:relative}
 .reveal-out{border:1px solid var(--purple);background:#120E22;padding:16px;text-align:center}
 .reveal-out .k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--purple)}
 .reveal-out .v{font-size:22px;font-weight:900;margin-top:6px}
-.reveal-out p{font-size:13px;color:#C9CFDF;margin-top:8px;line-height:1.5}
+.reveal-out .role{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--team);margin-top:6px}
+.reveal-out p{font-size:13px;color:#C9CFDF;margin-top:8px;line-height:1.6}
 .tiny-link{background:none;border:0;color:var(--dim);font-family:var(--mono);font-size:10px;letter-spacing:.12em;padding:10px;align-self:center}
 
 /* ===== BOARD ===== */
 #screen-board{gap:14px;padding-left:max(16px,2vw);padding-right:max(16px,2vw)}
 .board-head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px}
 .board-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.flip{perspective:1200px;min-height:270px}
-.flip-in{position:relative;width:100%;height:100%;min-height:270px;transition:transform .8s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip{perspective:1200px;min-height:300px}
+.flip-in{position:relative;width:100%;height:100%;min-height:300px;transition:transform .8s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
 .flip.flipped .flip-in{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);background:var(--panel);padding:14px;display:flex;flex-direction:column;gap:10px}
 .face.back{transform:rotateY(180deg);border:2px solid var(--team)}
@@ -174,23 +193,23 @@ h1{font-weight:900;letter-spacing:.04em;line-height:1.02}
 .stage-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .stage-btns button{padding:12px 6px;font-size:11.5px;background:#0B0F1A}
 .stage-btns button.sel{background:var(--team);color:#07090F;border-color:var(--team)}
-.face .cond{font-size:21px;font-weight:900;line-height:1.15}
-.face .desc{font-size:13px;color:#C9CFDF;line-height:1.45}
+.face .cond{font-size:21px;font-weight:900;line-height:1.2}
+.face .desc{font-size:13px;color:#C9CFDF;line-height:1.5}
 .face .res{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.08em;margin-top:auto;border-top:1px solid var(--line);padding-top:8px}
 .chart{border:1px solid var(--line);background:var(--panel);padding:16px 16px 10px}
-.chart-area{position:relative;height:clamp(180px,30vh,300px);display:grid;grid-template-columns:70px 1fr;gap:8px}
+.chart-area{position:relative;height:clamp(180px,30vh,300px);display:grid;grid-template-columns:76px 1fr;gap:8px}
 .chart-y{position:relative;margin-bottom:22px;font-family:var(--mono);font-size:10px;color:var(--muted)}
-.chart-y span{position:absolute;right:0;transform:translateY(50%);white-space:nowrap}
-.chart-plot{position:relative;border-left:1px solid var(--line2);border-bottom:1px solid var(--line2);display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,3vw,40px);padding:0 clamp(8px,3vw,40px);align-items:end;margin-bottom:22px}
+.chart-y span{position:absolute;inset-inline-end:0;transform:translateY(50%);white-space:nowrap}
+.chart-plot{position:relative;border-inline-start:1px solid var(--line2);border-bottom:1px solid var(--line2);display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,3vw,40px);padding:0 clamp(8px,3vw,40px);align-items:end;margin-bottom:22px}
 .chart-plot .gl{position:absolute;left:0;right:0;border-top:1px dashed #1C2336}
 .bar{position:relative;height:0;background:var(--team);transition:height 1s cubic-bezier(.2,.8,.2,1)}
 .bar .lbl{position:absolute;bottom:-21px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--text);white-space:nowrap}
 .bar .val{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:10px;color:var(--team);white-space:nowrap}
-.bar .cond-lbl{position:absolute;inset:auto 0 6px 0;text-align:center;font-family:var(--mono);font-size:9px;color:#07090F;font-weight:700;letter-spacing:.04em;opacity:0;transition:opacity .6s .6s;padding:0 2px;line-height:1.2}
+.bar .cond-lbl{position:absolute;inset:auto 0 6px 0;text-align:center;font-family:var(--mono);font-size:9px;color:#07090F;font-weight:700;letter-spacing:.04em;opacity:0;transition:opacity .6s .6s;padding:0 2px;line-height:1.3}
 .revealed .bar .cond-lbl{opacity:1}
-.insight{border:1px solid var(--purple);background:#120E22;padding:16px;font-size:15px;line-height:1.55}
+.insight{border:1px solid var(--purple);background:#120E22;padding:16px;font-size:15px;line-height:1.65}
 .insight h3{font-size:12px;font-family:var(--mono);letter-spacing:.16em;color:var(--purple);margin-bottom:8px}
-@media (max-width:420px){.hud-box .v{font-size:12.5px}.hud-bottom .v{font-size:14px}.tx-msg{font-size:15px}}
+@media (max-width:420px){.hud-box .v{font-size:12.5px}.hud-bottom .v{font-size:13.5px}.tx-msg{font-size:15px}}
 </style>
 </head>
 <body>
@@ -199,19 +218,19 @@ h1{font-weight:900;letter-spacing:.04em;line-height:1.02}
 <section id="screen-select" class="screen scroll-ok hidden">
   <div class="sel-wrap">
     <div class="sel-head corner">
-      <span class="tag">MISSION CONTROL · SQUAD SELECTOR / QR DEBUG</span>
-      <h1 class="title-xl" style="margin-top:12px">GRAVITY SLINGSHOT<br><span class="gold">ORBITAL FEEDBACK</span></h1>
+      <div class="row-between"><span class="tag" data-i18n="sel_tag"></span><button class="lang-btn"></button></div>
+      <h1 class="title-xl" style="margin-top:12px"><span data-i18n="title1"></span><br><span class="gold" data-i18n="title2"></span></h1>
       <div class="bar"></div>
-      <p class="sub">Each squad scans its own code (or taps its button). 3 planets · 3 attempts · 1 orbital station.</p>
+      <p class="sub" data-i18n="sel_sub"></p>
     </div>
     <div class="team-grid" id="team-grid"></div>
     <div class="board-link">
       <div>
-        <div class="tag" style="border-color:var(--purple);color:var(--purple)">BIG SCREEN</div>
-        <div style="font-weight:900;font-size:20px;margin-top:8px;letter-spacing:.04em">PRESENTER LEADERBOARD / REVEAL MODE</div>
-        <div class="url mono" id="board-url" style="color:var(--muted);font-size:11px;margin-top:4px;word-break:break-all"></div>
+        <div class="tag" style="border-color:var(--purple);color:var(--purple)" data-i18n="big_screen"></div>
+        <div style="font-weight:900;font-size:20px;margin-top:8px;letter-spacing:.04em" data-i18n="board_link_title"></div>
+        <div class="mono" id="board-url" style="color:var(--muted);font-size:11px;margin-top:4px;word-break:break-all;direction:ltr"></div>
       </div>
-      <button class="btn btn-purple" id="btn-board">OPEN LEADERBOARD ▸</button>
+      <button class="btn btn-purple" id="btn-board" data-i18n="open_board"></button>
     </div>
   </div>
 </section>
@@ -220,61 +239,65 @@ h1{font-weight:900;letter-spacing:.04em;line-height:1.02}
 <section id="screen-brief" class="screen scroll-ok hidden">
   <div class="brief corner">
     <div class="stripe"></div>
-    <span class="tag" id="brief-tag">SQUAD ASSIGNMENT</span>
-    <h1 style="font-size:clamp(26px,7vw,36px)" id="brief-team">TEAM 1: ALPHA SQUAD</h1>
-    <p class="sub">MISSION: Deliver the probe from Planet 1 to the Final Orbital Station.</p>
+    <div class="row-between"><span class="tag" id="brief-tag"></span><button class="lang-btn"></button></div>
+    <h1 style="font-size:clamp(26px,7vw,36px)" id="brief-team"></h1>
+    <div class="crew" id="brief-crew"></div>
+    <p class="sub" data-i18n="brief_mission"></p>
     <div class="hop-strip">
-      <div><b>P1</b>LAUNCH BASE</div>
-      <div><b>P2</b>ROTATING GIANT</div>
-      <div><b>P3</b>LOW-G MOON</div>
-      <div><b>STN</b>ORBITAL DOCK</div>
+      <div><b data-i18n="p1_code"></b><span data-i18n="p1_name"></span></div>
+      <div><b data-i18n="p2_code"></b><span data-i18n="p2_name"></span></div>
+      <div><b data-i18n="p3_code"></b><span data-i18n="p3_name"></span></div>
+      <div><b data-i18n="stn_code"></b><span data-i18n="stn_name"></span></div>
     </div>
     <ul>
-      <li><b>Touch &amp; drag</b> anywhere on the screen to pull back the slingshot. Release to launch.</li>
-      <li>The readout shows your <b>launch angle</b> (0° = right, 90° = straight up) and <b>power</b> (0–100%).</li>
-      <li>Land softly inside the <b class="green">green arc</b> on each planet. Red zones, high speed or drifting into deep space = failure.</li>
-      <li>You have <b class="gold">3 attempts in total</b>. After a failure you relaunch from the last planet you reached.</li>
+      <li data-i18n-html="b1"></li>
+      <li data-i18n-html="b2"></li>
+      <li data-i18n-html="b3"></li>
+      <li data-i18n-html="b4"></li>
+      <li id="brief-b5"></li>
     </ul>
-    <button class="btn btn-gold" id="btn-begin" style="font-size:16px;padding:16px">BEGIN MISSION ▸</button>
+    <button class="btn btn-gold" id="btn-begin" style="font-size:16px;padding:16px" data-i18n="begin"></button>
   </div>
 </section>
 
 <!-- ===================== GAME ===================== -->
 <section id="screen-game" class="screen hidden">
-  <canvas id="cv"></canvas>
+  <canvas id="cv" dir="ltr"></canvas>
   <div class="hud-top">
-    <div class="hud-box team-badge"><div class="k" id="hud-teamnum">TEAM 1</div><div class="v" id="hud-team">ALPHA</div></div>
-    <div class="hud-box"><div class="k">ATTEMPT</div><div class="v" id="hud-attempt">1/3</div><div class="pips" id="hud-pips"></div></div>
-    <div class="hud-box"><div class="k">MISSION T</div><div class="v" id="hud-time">00:00</div></div>
+    <div class="hud-box team-badge"><div class="k" id="hud-teamnum"></div><div class="v" id="hud-team"></div></div>
+    <div class="hud-box"><div class="k" data-i18n="attempt"></div><div class="v" id="hud-attempt" dir="ltr">1/5</div><div class="pips" id="hud-pips"></div></div>
+    <div class="hud-box"><div class="k" data-i18n="mission_t"></div><div class="v" id="hud-time" dir="ltr">00:00</div></div>
     <div class="hud-spacer"></div>
     <button class="icon-btn hidden" id="btn-directive" title="Classified directive">🔒</button>
+    <button class="lang-btn"></button>
     <button class="icon-btn" id="btn-mute" title="Mute">🔊</button>
   </div>
-  <div class="hop-label" id="hop-label">HOP <b>1/3</b> · PLANET 1 → PLANET 2</div>
-  <div class="status-line"><span id="status">DRAG ANYWHERE TO AIM</span></div>
+  <div class="hop-label"><div class="cockpit" data-i18n="cockpit"></div><div class="hop" id="hop-label"></div></div>
+  <div class="status-line"><span id="status"></span></div>
   <div class="hud-bottom">
-    <div class="hud-box"><div class="k">ANGLE</div><div class="v" id="hud-angle">--°</div></div>
-    <div class="hud-box"><div class="k">POWER</div><div class="v" id="hud-power">--%</div></div>
-    <div class="hud-box"><div class="k">VELOCITY</div><div class="v" id="hud-vel">0 m/s</div></div>
-    <div class="hud-box" id="hud-x-box"><div class="k" id="hud-x-k">TARGET</div><div class="v" id="hud-x">P2</div></div>
+    <div class="hud-box"><div class="k" data-i18n="angle"></div><div class="v" id="hud-angle" dir="ltr">--°</div></div>
+    <div class="hud-box"><div class="k" data-i18n="power"></div><div class="v" id="hud-power" dir="ltr">--%</div></div>
+    <div class="hud-box"><div class="k" data-i18n="velocity"></div><div class="v" id="hud-vel">0</div></div>
+    <div class="hud-box" id="hud-x-box"><div class="k" id="hud-x-k"></div><div class="v" id="hud-x"></div></div>
   </div>
   <div class="toast hidden" id="toast"><div class="t1" id="toast-1"></div><div class="t2" id="toast-2"></div></div>
 
   <!-- Transmission overlay -->
   <div class="overlay hidden" id="ov-tx">
     <div class="tx" id="tx">
-      <div class="tx-head"><span id="tx-ch">INCOMING TRANSMISSION · CH-07</span><span class="live">LIVE</span></div>
+      <div class="tx-head"><span id="tx-ch"></span><span class="live" data-i18n="live"></span></div>
       <div class="tx-accent"></div>
       <div class="tx-body">
-        <div class="tx-who"><div id="tx-avatar"></div><div><div class="name" id="tx-name">COMMANDER VANCE</div><div class="role" id="tx-role">ORBITAL FLIGHT ENGINEER</div></div></div>
-        <div class="tx-sys hidden" id="tx-sys">ATTEMPT FAILED. LAUNCH AGAIN.</div>
+        <div class="tx-log" id="tx-log"></div>
+        <div class="tx-who"><div id="tx-avatar"></div><div><div class="name" id="tx-name"></div><div class="role" id="tx-role"></div></div></div>
+        <div class="tx-sys hidden" id="tx-sys"></div>
         <div class="tx-tel" id="tx-tel"></div>
         <div class="tx-sbi hidden" id="tx-sbi"></div>
         <div class="tx-msg" id="tx-msg"></div>
       </div>
       <div class="tx-foot">
-        <div><div class="mono" style="font-size:9px;letter-spacing:.14em;color:var(--muted)">ATTEMPTS REMAINING</div><div class="pips" id="tx-pips" style="margin-top:4px"></div></div>
-        <button class="btn btn-gold" id="tx-btn">RELAUNCH ▸</button>
+        <div><div class="mono" style="font-size:9px;letter-spacing:.14em;color:var(--muted)" data-i18n="att_rem"></div><div class="pips" id="tx-pips" style="margin-top:4px"></div></div>
+        <button class="btn btn-gold" id="tx-btn"></button>
       </div>
     </div>
   </div>
@@ -283,19 +306,20 @@ h1{font-weight:900;letter-spacing:.04em;line-height:1.02}
 <!-- ===================== RESULT ===================== -->
 <section id="screen-result" class="screen scroll-ok hidden">
   <div class="result">
+    <div style="display:flex;justify-content:flex-end"><button class="lang-btn"></button></div>
     <div class="res-card">
-      <div class="res-top"><div class="k">SQUAD RESULT CARD · MISSION COMPLETE</div><h1 id="res-team">TEAM 1: ALPHA SQUAD</h1></div>
-      <div class="res-stage"><div class="k" id="res-stage-k">FURTHEST STAGE</div><div class="v" id="res-stage">STOPPED AT: PLANET 1 ❌</div></div>
+      <div class="res-top"><div class="k" data-i18n="res_top"></div><h1 id="res-team"></h1><div class="res-crew" id="res-crew"></div></div>
+      <div class="res-stage"><div class="k" id="res-stage-k"></div><div class="v" id="res-stage"></div></div>
       <div class="res-track" id="res-track"></div>
       <div class="res-stats" style="border-top:1px solid var(--line)">
-        <div><div class="k">ATTEMPTS USED</div><div class="v" id="res-att">3 / 3</div></div>
-        <div><div class="k">TOTAL TIME</div><div class="v" id="res-time">01:24</div></div>
+        <div><div class="k" data-i18n="att_used"></div><div class="v" id="res-att">5 / 5</div></div>
+        <div><div class="k" data-i18n="total_time"></div><div class="v" id="res-time">00:00</div></div>
       </div>
     </div>
-    <button class="reveal-btn" id="reveal-btn"><div class="fill" id="reveal-fill"></div><span id="reveal-lbl">🔒 REVEAL EXPERIMENT CONDITION · LOCKED<br><small style="font-family:var(--mono);letter-spacing:.08em;font-weight:400">WHEN THE PRESENTER SAYS "REVEAL" — PRESS &amp; HOLD 2 SECONDS</small></span></button>
-    <div class="reveal-out hidden" id="reveal-out"><div class="k">YOUR EXPERIMENT CONDITION</div><div class="v" id="reveal-v"></div><p id="reveal-p"></p></div>
-    <p class="sub" style="text-align:center">Report your <b class="gold">furthest stage</b> to the presenter for the leaderboard.</p>
-    <button class="tiny-link" id="btn-reset">RESET THIS DEVICE (PRESENTER ONLY)</button>
+    <button class="reveal-btn" id="reveal-btn"><div class="fill" id="reveal-fill"></div><span id="reveal-lbl" data-i18n-html="reveal_btn"></span></button>
+    <div class="reveal-out hidden" id="reveal-out"><div class="k" data-i18n="reveal_k"></div><div class="v" id="reveal-v"></div><div class="role" id="reveal-role"></div><p id="reveal-p"></p></div>
+    <p class="sub" style="text-align:center" data-i18n-html="report_line"></p>
+    <button class="tiny-link" id="btn-reset" data-i18n="reset_dev"></button>
   </div>
 </section>
 
@@ -303,18 +327,20 @@ h1{font-weight:900;letter-spacing:.04em;line-height:1.02}
 <section id="screen-board" class="screen scroll-ok hidden">
   <div class="board-head">
     <div>
-      <span class="tag" style="border-color:var(--purple);color:var(--purple)">PRESENTER · BIG SCREEN</span>
-      <h1 class="title-xl" style="margin-top:10px;font-size:clamp(26px,4.4vw,48px)">ORBITAL FEEDBACK <span class="gold">LEADERBOARD</span></h1>
-      <p class="sub" style="margin-top:6px">Tap each squad's furthest stage. The chart builds live. Then hit REVEAL.</p>
+      <span class="tag" style="border-color:var(--purple);color:var(--purple)" data-i18n="board_tag"></span>
+      <h1 class="title-xl" style="margin-top:10px;font-size:clamp(26px,4.4vw,48px)"><span data-i18n="board_t1"></span> <span class="gold" data-i18n="board_t2"></span></h1>
+      <p class="sub" style="margin-top:6px" data-i18n="board_sub"></p>
+      <div class="crew" style="margin-top:10px"><span class="pilot" data-i18n="pilot_tag"></span></div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn btn-ghost" id="board-reset">RESET</button>
-      <button class="btn btn-purple" id="board-reveal" style="font-size:16px;padding:16px 22px">REVEAL EXPERIMENT ▸</button>
+      <button class="lang-btn"></button>
+      <button class="btn btn-ghost" id="board-reset" data-i18n="reset"></button>
+      <button class="btn btn-purple" id="board-reveal" style="font-size:16px;padding:16px 22px"></button>
     </div>
   </div>
   <div class="board-grid" id="board-grid"></div>
-  <div class="chart">
-    <div class="mono" style="font-size:11px;letter-spacing:.16em;color:var(--muted);margin-bottom:24px">FURTHEST STAGE REACHED · BY SQUAD</div>
+  <div class="chart" id="chart">
+    <div class="mono" style="font-size:11px;letter-spacing:.16em;color:var(--muted);margin-bottom:24px" data-i18n="chart_title"></div>
     <div class="chart-area" id="chart-area"></div>
   </div>
   <div class="insight hidden" id="insight"></div>
@@ -453,31 +479,287 @@ PHYS.simulate = (hop, angleDeg, power, t0 = 0, originAng) => {
 /*PHYSICS-END*/
 
 /* =====================================================================
+   LANGUAGE (EN / عربي)
+   ===================================================================== */
+let LANG = localStorage.getItem('gsof_lang') === 'ar' ? 'ar' : 'en';
+const STR = {
+en: {
+  sel_tag: 'MISSION CONTROL · SQUAD SELECTOR / QR DEBUG', title1: 'GRAVITY SLINGSHOT', title2: 'ORBITAL FEEDBACK',
+  sel_sub: 'Each squad scans its own code (or taps its button). Pilot Hussein · 3 planets · 5 attempts · 1 orbital station.',
+  team_n: 'TEAM {n}', squad: '{name} SQUAD', team_full: 'TEAM {n}: {name} SQUAD', enter_as: 'ENTER AS TEAM {n} ▸',
+  big_screen: 'BIG SCREEN', board_link_title: 'PRESENTER LEADERBOARD / REVEAL MODE', open_board: 'OPEN LEADERBOARD ▸',
+  pilot_tag: 'PILOT: HUSSEIN', member_tag: 'MEMBER: {m}', role_tag: '{role}: {m}', hussein: 'HUSSEIN',
+  brief_tag: 'SQUAD ASSIGNMENT · TEAM {n}', brief_mission: 'MISSION: Pilot Hussein must deliver the probe from Planet 1 to the Final Orbital Station.',
+  p1_code: 'P1', p2_code: 'P2', p3_code: 'P3', stn_code: 'STN',
+  p1_name: 'LAUNCH BASE', p2_name: 'ROTATING GIANT', p3_name: 'LOW-G MOON', stn_name: 'ORBITAL DOCK',
+  b1: '<b>Touch &amp; drag</b> anywhere on the screen to pull back the slingshot. Release to launch Hussein\'s probe.',
+  b2: 'The readout shows your <b>launch angle</b> (0° = right, 90° = straight up) and <b>power</b> (0–100%).',
+  b3: 'Land softly inside the <b class="green">green arc</b> on each planet. Red zones, high speed or drifting into deep space = failure.',
+  b4: 'You have <b class="gold">5 attempts in total</b>. After a failure you relaunch from the last planet you reached.',
+  b5: 'Your squad member <b style="color:var(--team)">{m}</b> will radio Pilot Hussein after every failed attempt.',
+  begin: 'BEGIN MISSION ▸',
+  attempt: 'ATTEMPT', mission_t: 'MISSION T', cockpit: 'COMMANDER IN COCKPIT: HUSSEIN', hop: 'HOP <b>{n}/3</b> · {name}',
+  hop0: 'PLANET 1 → PLANET 2', hop1: 'PLANET 2 → PLANET 3', hop2: 'PLANET 3 → STATION',
+  angle: 'ANGLE', power: 'POWER', velocity: 'VELOCITY', target: 'TARGET', planet2: 'PLANET 2', marker_d: 'MARKER Δ', aligned: 'ALIGNED',
+  gate: 'LASER GATE', g_open: 'OPEN', g_retract: 'RETRACT', g_closed: 'CLOSED', ms: 'm/s',
+  st_aim: 'DRAG ANYWHERE TO AIM · RELEASE TO LAUNCH', st_wait: 'WAIT FOR THE LAUNCHER · DRAG TO AIM', st_aligned: 'LAUNCHER ALIGNED WITH PURPLE MARKER',
+  st_cancel: 'LAUNCH CANCELLED · PULL FURTHER TO LAUNCH', st_flight: 'HUSSEIN\'S PROBE IN FLIGHT',
+  ok1: 'HOP 1 CLEARED', ok1b: 'HUSSEIN\'S PROBE: TOUCHDOWN ON PLANET 2 · {v} M/S',
+  ok2: 'HOP 2 CLEARED', ok2b: 'HUSSEIN\'S PROBE: FAR-SIDE LANDING ON PLANET 3 · {v} M/S',
+  ok3: 'STATION DOCKED', ok3b: 'HUSSEIN\'S PROBE: MISSION ACCOMPLISHED',
+  probe_lost: 'PROBE LOST', log: 'HUSSEIN\'S PROBE: {x}',
+  log_breach: 'Hull breach on Planet {n}', log_fell: 'Crashed back onto Planet {n}', log_space: 'Lost in deep space',
+  log_laser: 'Vaporized by the laser gate', log_asteroid: 'Destroyed by the asteroid', log_shield: 'Hull breach on the station shield ring',
+  tx_ch: 'INCOMING TRANSMISSION · {ch}', live: 'LIVE', tx_sys: 'ATTEMPT FAILED. LAUNCH AGAIN.',
+  last_angle: 'LAST ANGLE', cause: 'CAUSE', pilot_error: 'PILOT ERROR',
+  sbi_s: 'SITUATION', sbi_b: 'BEHAVIOR', sbi_i: 'IMPACT', sbi_n: 'NEXT STEP',
+  att_rem: 'ATTEMPTS REMAINING', relaunch: 'RELAUNCH · ATTEMPT {n}/{max} ▸', view_result: 'VIEW MISSION RESULT ▸',
+  role_advisor: 'FLIGHT ADVISOR', role_timekeeper: 'TIMEKEEPER', role_critic: 'CRITIC',
+  // causes
+  c_drift: 'Solar Wind Drift', c_overshot: 'Overshot Left', c_leftarc: 'Landed Left of Arc', c_fast: 'Excess Impact Velocity', c_weak: 'Insufficient Power',
+  c_offcourse: 'Off-Course Collision', c_near: 'Near-Side Impact', c_captured: 'Captured by P2 Gravity', c_missed: 'Missed Capture Field',
+  c_laser: 'Laser Gate Closed', c_asteroid: 'Asteroid Collision', c_shield: 'Shield Ring Impact', c_missst: 'Missed Station',
+  // impacts
+  i_stall: 'The probe stalled and never reached Planet 2.',
+  i_drift_oob: 'The invisible solar wind pushed the probe right, past Planet 2 and into deep space.',
+  i_left_oob: 'The probe passed left of Planet 2 and drifted into deep space.',
+  i_drift_arc: 'The solar wind pushed the probe right — it hit Planet 2 in the red zone.',
+  i_left_arc: 'The probe touched down left of the green arc, in the red zone.',
+  i_fast: 'Touchdown at {v} m/s — above the {s} m/s safe limit.',
+  i_fell1: 'The probe could not climb out of Planet 1\'s gravity and fell back.',
+  i_wrong: 'The probe struck the wrong body.',
+  i_near: 'The probe flew straight at Planet 3 and struck the red near side.',
+  i_fell2: 'Planet 2\'s 1.8x gravity pulled the probe back down.',
+  i_wide2: 'The probe sailed past Planet 3 into deep space.',
+  i_laser: 'Released at gate {st} T+{tt}s — the probe arrived while the laser was active.',
+  i_ast: 'Released at gate {st} T+{tt}s — the moving asteroid crossed its path.',
+  i_shield: 'The probe hit the station\'s shield ring outside the gate.',
+  i_fell3: 'The probe fell back onto Planet 3.',
+  i_wide3: 'The probe missed the station and drifted into deep space.',
+  sit0: 'Hop 1 · Planet 1 → Planet 2 · solar wind zone + 1.8x gravity target',
+  sit1: 'Hop 2 · Planet 2 (rotating, 1.8x gravity) → Planet 3 far-side arc',
+  sit2: 'Hop 3 · Planet 3 (0.6x gravity) → Station through the timed laser gate',
+  beh: 'Hussein launched at {x}° with {pp}% power.',
+  // constructive (Noor / Ahmed)
+  c0_drift: 'Good effort, Hussein! Telemetry analysis: your launch angle was too shallow and the invisible solar wind pushed you right into the red zone. Aim 12°–15° further LEFT to counter the wind, and keep power around 60%–68% for a soft touchdown on the green arc.',
+  c0_drift_a: 'Target angle {a} (you fired at {x}°), power {p}.',
+  c0_left: 'Nice adjustment, Hussein — but you over-corrected. At {x}° the probe crossed LEFT of the green arc. Bring your aim back to the RIGHT — {a} — and keep power around 60%–68% for a soft touchdown on the green arc.',
+  c0_left_a: 'Aim {a}, power {p}.',
+  c0_fast: 'Your line was spot on, Hussein! But {pp}% power brought the probe in at {v} m/s, above the {s} m/s safe limit, and the hull failed. Keep your angle at {a} and reduce power to 60%–68% for a soft touchdown.',
+  c0_fast_a: 'Same direction, less power: {p}.',
+  c0_weak: 'Good start, Hussein. {pp}% power did not give the probe enough energy to climb out of Planet 1\'s gravity well. Increase power to 60%–68% and aim {a} so you also counter the solar wind.',
+  c0_weak_a: 'More power: {p} at {a}.',
+  c1: 'Great work reaching Planet 2, Hussein! Notice how its rotation shifts your aim and its high gravity pulls hard. Wait until the launcher aligns with the purple guide marker, then fire at 75%–82% power wide of Planet 3 so its gravity curves you onto the far landing zone.',
+  c1_near: 'You aimed straight at Planet 3 ({x}°) and hit the near side. Fire slightly wider, above the planet: {a}.',
+  c1_weak: '{pp}% wasn\'t enough to escape Planet 2\'s 1.8x gravity — use {p}.',
+  c1_fast: 'The probe came in too fast. Use {p} at {a}.',
+  c1_wide: 'At {x}° the probe passed too far from Planet 3 for its gravity to catch it. Tighten to {a}.',
+  c1_moff: ' The launcher was {m}° away from the purple marker when you fired — wait for alignment.',
+  c1_mok: ' Your marker timing was good.',
+  c1_boff: ' Fired {m}° off the purple marker.', c1_bok: ' Fired at the purple marker.',
+  c2: 'You\'re on the final moon, Hussein — almost there! Low gravity means small power goes far. Time your release just as the laser shield begins to retract (at the 2-second mark) with 45%–52% power.',
+  c2_laser: 'You released at gate {st} T+{tt}s, so the probe reached the gate while the laser was still active.',
+  c2_ast: 'Releasing at gate {st} T+{tt}s put the probe in the asteroid\'s path. The CLOSED T+2.0s release keeps the lane clear.',
+  c2_shield: 'At {x}° the probe hit the shield ring outside the gate opening. Aim {a}.',
+  c2_weak: '{pp}% was too little — use {p}.',
+  c2_wide: 'At {x}° / {pp}% the probe missed the gate line. Aim {a} with {p}.',
+  c2_tail: ' Release on gate CLOSED T+2.0s, angle {a}, power {p}.',
+  c2_beh: ' Released at gate {st} T+{tt}s.',
+  // Omar (no feedback)
+  omar: 'OMAR [TIMEKEEPER]: Attempt {n} of {max} logged for Pilot Hussein. Clock is running: {time}.',
+  omar_last: 'OMAR [TIMEKEEPER]: Attempt {n} of {max} logged for Pilot Hussein. Clock stopped at {time}.',
+  // Qais (destructive)
+  w_space: 'straight into deep space', w_planet: 'nose-first into a planet', w_gate: 'right into the laser gate', w_asteroid: 'head-on into an asteroid',
+  q1: 'QAIS: Seriously? You just sent Hussein {where}. Did anyone on this squad even look at the screen?',
+  q2: 'QAIS: Again?! Hussein deserves a better squad than this. That was just careless.',
+  q3: 'QAIS: Three failures. Honestly, a random button-press would fly better than you lot. Embarrassing.',
+  q4: 'QAIS: I\'ve stopped expecting anything from this squad. Hussein is wasting time with you.',
+  q5: 'QAIS: Five attempts, five disasters. The worst flying I have ever seen. Mission over — and it\'s entirely your fault.',
+  // directive
+  cl_stamp: 'CLASSIFIED', cl_eyes: 'EYES ONLY · TEAM 4: DELTA SQUAD',
+  cl_body: '<b class="gold">SECRET DIRECTIVE:</b> Your advisor <b>AHMED</b> will give you accurate technical advice after each attempt. Your secret role in this experiment is to <b class="red">IGNORE the advice completely</b> and rely only on your own guesses.',
+  cl_warn: '⚠ DO NOT REVEAL THIS CARD TO OTHER TEAMS!', cl_accept: 'I UNDERSTAND — ACCEPT DIRECTIVE', cl_close: 'CLOSE BRIEFING',
+  // result
+  res_top: 'SQUAD RESULT CARD · MISSION COMPLETE', stage_cleared: 'STAGE CLEARED', furthest: 'FURTHEST STAGE',
+  docked: 'PLANET 3 → STATION DOCKED ✅', stopped: 'STOPPED AT: {s} ❌',
+  s1: 'PLANET 1', s2: 'PLANET 2', s3: 'PLANET 3', s4: 'STATION', t1: 'P1', t2: 'P2', t3: 'P3', t4: 'STN',
+  att_used: 'ATTEMPTS USED', total_time: 'TOTAL TIME',
+  reveal_btn: '🔒 REVEAL EXPERIMENT CONDITION · LOCKED<br><small style="font-family:var(--mono);font-weight:400">WHEN THE PRESENTER SAYS "REVEAL" — PRESS &amp; HOLD 2 SECONDS</small>',
+  reveal_k: 'YOUR EXPERIMENT CONDITION', report_line: 'Report your <b class="gold">furthest stage</b> to the presenter for the leaderboard.',
+  reset_dev: 'RESET THIS DEVICE (PRESENTER ONLY)', confirm_dev: 'Reset this device and clear the saved result for {team}?',
+  // board
+  board_tag: 'PRESENTER · BIG SCREEN', board_t1: 'ORBITAL FEEDBACK', board_t2: 'LEADERBOARD',
+  board_sub: 'Tap each squad\'s furthest stage. The chart builds live. Then hit REVEAL.',
+  reset: 'RESET', reveal: 'REVEAL EXPERIMENT ▸', hide: 'HIDE CONDITIONS', cond_hidden: 'CONDITION: ███████',
+  furthest_reached: 'FURTHEST STAGE REACHED', station_goal: 'STATION GOAL', declass: 'DECLASSIFIED', result: 'RESULT: {r}',
+  r_docked: 'STATION DOCKED ✅', r_stopped: 'STOPPED AT PLANET {n} ❌', r_none: 'NOT ENTERED', bar_station: 'STATION ✓',
+  chart_title: 'FURTHEST STAGE REACHED · BY SQUAD', bar_lbl: 'T{n} {name}', confirm_board: 'Reset all leaderboard entries?',
+  ins_h: 'EXPERIMENT DEBRIEF', ins_top: '<b class="gold">Furthest flight:</b> {names}.', ins_join: ' & ', ins_sq: '{name} SQUAD',
+  ins_14g: ' Alpha (Noor) and Delta (Ahmed) gave <b>identical</b> feedback — but Alpha, who applied it, went further than Delta, who ignored it.',
+  ins_14e: ' Alpha (applied Noor\'s feedback) and Delta (ignored Ahmed\'s) reached the same stage — discuss what else made the difference.',
+  ins_14l: ' Delta out-flew Alpha this time — discuss how luck, intuition and team dynamics interact with feedback.',
+  ins_13: ' Constructive feedback (Noor) beat destructive criticism (Qais).',
+  ins_12: ' Specific feedback (Noor) outperformed silence (Omar).',
+  ins_none: 'Enter each squad\'s furthest stage to compare.',
+  ins_p: 'Performance depends on <b>both</b> the quality of feedback <i>and</i> whether it is actively heard and applied. Accurate, specific, behavior-focused feedback (Situation–Behavior–Impact) gives a clear next step. Silence forces slow trial-and-error. Destructive, person-focused criticism adds pressure without direction. And even perfect feedback is worthless when it is ignored.',
+  // canvas
+  cv_p1: 'P1 · LAUNCH BASE · 1.0g', cv_p2: 'P2 · ROTATING GIANT · 1.8g', cv_p3: 'P3 · LOW-G MOON · 0.6g',
+  cv_guide: 'GUIDE MARKER', cv_guide_ok: 'GUIDE · ALIGNED', cv_station: 'FINAL ORBITAL STATION',
+  cv_open: 'GATE OPEN', cv_retract: 'RETRACTING', cv_active: 'LASER ACTIVE', cv_pilot: 'PILOT: HUSSEIN',
+},
+ar: {
+  sel_tag: 'مركز التحكم · اختيار الفريق / رموز QR', title1: 'مقلاع الجاذبية', title2: 'التغذية الراجعة المدارية',
+  sel_sub: 'يمسح كل فريق رمزه الخاص (أو يضغط على زره). الطيار حسين · 3 كواكب · 5 محاولات · محطة مدارية واحدة.',
+  team_n: 'الفريق {n}', squad: 'فرقة {name}', team_full: 'الفريق {n}: فرقة {name}', enter_as: 'الدخول كالفريق {n} ◂',
+  big_screen: 'الشاشة الكبيرة', board_link_title: 'لوحة نتائج المقدّم / وضع الكشف', open_board: 'فتح لوحة النتائج ◂',
+  pilot_tag: 'الطيار: حسين', member_tag: 'العضو: {m}', role_tag: '{role}: {m}', hussein: 'حسين',
+  brief_tag: 'تكليف الفريق · الفريق {n}', brief_mission: 'المهمة: إيصال مسبار الطيار حسين من الكوكب 1 إلى المحطة المدارية النهائية.',
+  p1_code: 'ك1', p2_code: 'ك2', p3_code: 'ك3', stn_code: 'المحطة',
+  p1_name: 'قاعدة الإطلاق', p2_name: 'العملاق الدوّار', p3_name: 'قمر منخفض الجاذبية', stn_name: 'المرسى المداري',
+  b1: '<b>المسوا واسحبوا</b> في أي مكان على الشاشة لشدّ المقلاع للخلف، ثم اتركوا لإطلاق مسبار حسين.',
+  b2: 'تعرض الشاشة <b>زاوية الإطلاق</b> (0° = يمين، 90° = للأعلى مباشرة) و<b>القوة</b> (0–100%).',
+  b3: 'اهبطوا بلطف داخل <b class="green">القوس الأخضر</b> على كل كوكب. المناطق الحمراء أو السرعة العالية أو الانجراف إلى الفضاء العميق = فشل.',
+  b4: 'لديكم <b class="gold">5 محاولات إجمالًا</b>. بعد أي فشل تعيدون الإطلاق من آخر كوكب وصلتم إليه.',
+  b5: 'عضو فريقكم <b style="color:var(--team)">{m}</b> على اتصال لاسلكي بالطيار حسين بعد كل محاولة فاشلة.',
+  begin: 'ابدأ المهمة ◂',
+  attempt: 'المحاولة', mission_t: 'زمن المهمة', cockpit: 'القائد في قمرة القيادة: حسين', hop: 'المرحلة <b>{n}/3</b> · {name}',
+  hop0: 'الكوكب 1 ← الكوكب 2', hop1: 'الكوكب 2 ← الكوكب 3', hop2: 'الكوكب 3 ← المحطة',
+  angle: 'الزاوية', power: 'القوة', velocity: 'السرعة', target: 'الهدف', planet2: 'الكوكب 2', marker_d: 'فرق المؤشر', aligned: 'متطابق',
+  gate: 'بوابة الليزر', g_open: 'مفتوحة', g_retract: 'تنسحب', g_closed: 'مغلقة', ms: 'م/ث',
+  st_aim: 'اسحبوا في أي مكان للتصويب · اتركوا للإطلاق', st_wait: 'انتظروا منصة الإطلاق · اسحبوا للتصويب', st_aligned: 'منصة الإطلاق متطابقة مع المؤشر البنفسجي',
+  st_cancel: 'أُلغي الإطلاق · اسحبوا أكثر للإطلاق', st_flight: 'مسبار حسين في الرحلة',
+  ok1: 'اجتياز المرحلة 1', ok1b: 'مسبار حسين: هبوط على الكوكب 2 · {v} م/ث',
+  ok2: 'اجتياز المرحلة 2', ok2b: 'مسبار حسين: هبوط على الجانب البعيد من الكوكب 3 · {v} م/ث',
+  ok3: 'تم الالتحام بالمحطة', ok3b: 'مسبار حسين: أُنجزت المهمة',
+  probe_lost: 'فُقد المسبار', log: 'مسبار حسين: {x}',
+  log_breach: 'تصدّع الهيكل على الكوكب {n}', log_fell: 'سقط مجددًا على الكوكب {n}', log_space: 'ضاع في الفضاء العميق',
+  log_laser: 'تبخّر عند بوابة الليزر', log_asteroid: 'تحطّم بالكويكب', log_shield: 'تصدّع الهيكل على حلقة درع المحطة',
+  tx_ch: 'إرسال وارد · {ch}', live: 'مباشر', tx_sys: 'فشلت المحاولة. أطلقوا مجددًا.',
+  last_angle: 'آخر زاوية', cause: 'السبب', pilot_error: 'خطأ الطيار',
+  sbi_s: 'الموقف', sbi_b: 'السلوك', sbi_i: 'الأثر', sbi_n: 'الخطوة التالية',
+  att_rem: 'المحاولات المتبقية', relaunch: 'إعادة الإطلاق · المحاولة {n}/{max} ◂', view_result: 'عرض نتيجة المهمة ◂',
+  role_advisor: 'التوجيه الفني', role_timekeeper: 'ضبط الوقت', role_critic: 'النقد',
+  c_drift: 'انجراف بفعل الرياح الشمسية', c_overshot: 'تجاوز إلى اليسار', c_leftarc: 'هبوط يسار القوس', c_fast: 'سرعة ارتطام زائدة', c_weak: 'قوة غير كافية',
+  c_offcourse: 'اصطدام خارج المسار', c_near: 'ارتطام بالجانب القريب', c_captured: 'جذبته جاذبية ك2', c_missed: 'تجاوز حقل الالتقاط',
+  c_laser: 'بوابة الليزر مغلقة', c_asteroid: 'اصطدام بالكويكب', c_shield: 'ارتطام بحلقة الدرع', c_missst: 'تجاوز المحطة',
+  i_stall: 'توقف المسبار ولم يصل إلى الكوكب 2.',
+  i_drift_oob: 'دفعت الرياح الشمسية غير المرئية المسبار إلى اليمين متجاوزًا الكوكب 2 نحو الفضاء العميق.',
+  i_left_oob: 'مرّ المسبار يسار الكوكب 2 وانجرف إلى الفضاء العميق.',
+  i_drift_arc: 'دفعت الرياح الشمسية المسبار إلى اليمين فارتطم بالكوكب 2 في المنطقة الحمراء.',
+  i_left_arc: 'هبط المسبار يسار القوس الأخضر، في المنطقة الحمراء.',
+  i_fast: 'هبوط بسرعة {v} م/ث — أعلى من حد الأمان {s} م/ث.',
+  i_fell1: 'لم يستطع المسبار الإفلات من جاذبية الكوكب 1 فسقط مجددًا.',
+  i_wrong: 'ارتطم المسبار بجرم خاطئ.',
+  i_near: 'طار المسبار مباشرة نحو الكوكب 3 وارتطم بجانبه القريب الأحمر.',
+  i_fell2: 'سحبت جاذبية الكوكب 2 (1.8 ضعف) المسبار إلى الأسفل مجددًا.',
+  i_wide2: 'تجاوز المسبار الكوكب 3 نحو الفضاء العميق.',
+  i_laser: 'أُطلق والبوابة {st} عند الثانية {tt} — فوصل المسبار والليزر نشط.',
+  i_ast: 'أُطلق والبوابة {st} عند الثانية {tt} — فعبر الكويكب المتحرك مساره.',
+  i_shield: 'ارتطم المسبار بحلقة درع المحطة خارج البوابة.',
+  i_fell3: 'سقط المسبار مجددًا على الكوكب 3.',
+  i_wide3: 'أخطأ المسبار المحطة وانجرف إلى الفضاء العميق.',
+  sit0: 'المرحلة 1 · الكوكب 1 ← الكوكب 2 · منطقة رياح شمسية + هدف بجاذبية 1.8 ضعف',
+  sit1: 'المرحلة 2 · الكوكب 2 (دوّار، جاذبية 1.8 ضعف) ← القوس في الجانب البعيد من الكوكب 3',
+  sit2: 'المرحلة 3 · الكوكب 3 (جاذبية 0.6 ضعف) ← المحطة عبر بوابة الليزر المؤقتة',
+  beh: 'إطلاق مسبار حسين بزاوية {x}° وقوة {pp}%.',
+  c0_drift: 'محاولة جيدة يا فريق! تحليل البيانات: كانت زاوية إطلاق مسبار حسين منخفضة جدًا، فدفعته الرياح الشمسية غير المرئية إلى اليمين نحو المنطقة الحمراء. صوّبوا أكثر نحو اليسار بمقدار 12°–15° لمعادلة الرياح، وحافظوا على قوة بين 60%–68% لهبوط هادئ على القوس الأخضر.',
+  c0_drift_a: 'الزاوية المستهدفة {a} (أطلقتم بزاوية {x}°)، والقوة {p}.',
+  c0_left: 'تعديل جيد يا فريق — لكنكم بالغتم في التصحيح. عند {x}° عبر المسبار يسار القوس الأخضر. أعيدوا التصويب نحو اليمين — {a} — وحافظوا على قوة بين 60%–68% لهبوط هادئ على القوس الأخضر.',
+  c0_left_a: 'صوّبوا {a}، بقوة {p}.',
+  c0_fast: 'كان المسار دقيقًا تمامًا! لكن قوة {pp}% أوصلت مسبار حسين بسرعة {v} م/ث، أعلى من حد الأمان {s} م/ث، فانهار الهيكل. حافظوا على زاوية {a} وخفّضوا القوة إلى 60%–68% لهبوط هادئ.',
+  c0_fast_a: 'نفس الاتجاه بقوة أقل: {p}.',
+  c0_weak: 'بداية جيدة يا فريق. لم تمنح قوة {pp}% المسبار طاقة كافية للإفلات من جاذبية الكوكب 1. ارفعوا القوة إلى 60%–68% وصوّبوا {a} لمعادلة الرياح الشمسية أيضًا.',
+  c0_weak_a: 'قوة أكبر: {p} بزاوية {a}.',
+  c1: 'عمل رائع بالوصول إلى الكوكب 2! لاحظوا كيف يغيّر دورانه اتجاه التصويب، وكيف تسحب جاذبيته العالية المسبار بقوة. انتظروا حتى تتطابق منصة الإطلاق مع المؤشر البنفسجي، ثم أطلقوا بقوة 75%–82% بعيدًا قليلًا عن الكوكب 3 لتنحني بالمسبار جاذبيته نحو منطقة الهبوط في الجانب البعيد.',
+  c1_near: 'صوّبتم مباشرة نحو الكوكب 3 ({x}°) فارتطم المسبار بالجانب القريب. أطلقوا أوسع قليلًا، فوق الكوكب: {a}.',
+  c1_weak: 'لم تكن {pp}% كافية للإفلات من جاذبية الكوكب 2 (1.8 ضعف) — استخدموا {p}.',
+  c1_fast: 'وصل المسبار بسرعة كبيرة. استخدموا {p} بزاوية {a}.',
+  c1_wide: 'عند {x}° مرّ المسبار بعيدًا جدًا عن الكوكب 3 فلم تلتقطه جاذبيته. قلّصوا الزاوية إلى {a}.',
+  c1_moff: ' كانت منصة الإطلاق على بعد {m}° من المؤشر البنفسجي عند الإطلاق — انتظروا التطابق.',
+  c1_mok: ' توقيتكم مع المؤشر كان جيدًا.',
+  c1_boff: ' أُطلق على بعد {m}° من المؤشر البنفسجي.', c1_bok: ' أُطلق عند المؤشر البنفسجي.',
+  c2: 'أنتم على القمر الأخير — اقتربتم كثيرًا! الجاذبية المنخفضة تعني أن قوة صغيرة تقطع مسافة كبيرة. وقّتوا الإطلاق لحظة بدء انسحاب درع الليزر (عند الثانية 2) بقوة 45%–52%.',
+  c2_laser: 'أطلقتم والبوابة {st} عند الثانية {tt}، فوصل المسبار إليها والليزر ما يزال نشطًا.',
+  c2_ast: 'الإطلاق والبوابة {st} عند الثانية {tt} وضع المسبار في مسار الكويكب. الإطلاق عند الثانية 2.0 من حالة الإغلاق يبقي المسار خاليًا.',
+  c2_shield: 'عند {x}° ارتطم المسبار بحلقة الدرع خارج فتحة البوابة. صوّبوا {a}.',
+  c2_weak: 'كانت {pp}% قليلة جدًا — استخدموا {p}.',
+  c2_wide: 'عند {x}° / {pp}% أخطأ المسبار خط البوابة. صوّبوا {a} بقوة {p}.',
+  c2_tail: ' أطلقوا عند الثانية 2.0 من حالة الإغلاق، بزاوية {a} وقوة {p}.',
+  c2_beh: ' أُطلق والبوابة {st} عند الثانية {tt}.',
+  omar: 'عمر [ضابط الوقت]: تم تسجيل المحاولة {n} من {max} للطيار حسين. الساعة مستمرة: {time}.',
+  omar_last: 'عمر [ضابط الوقت]: تم تسجيل المحاولة {n} من {max} للطيار حسين. توقفت الساعة عند {time}.',
+  w_space: 'مباشرة إلى الفضاء العميق', w_planet: 'لترتطم مقدّمته بكوكب', w_gate: 'مباشرة في بوابة الليزر', w_asteroid: 'وجهًا لوجه في كويكب',
+  q1: 'قيس: بجدية؟ لقد أرسلتم مسبار حسين {where}. هل نظر أحد في هذا الفريق إلى الشاشة أصلًا؟',
+  q2: 'قيس: مرة أخرى؟! هذه المهمة تستحق فريقًا أفضل منكم. كان ذلك إهمالًا واضحًا.',
+  q3: 'قيس: ثلاث إخفاقات. بصراحة، الضغط العشوائي على الأزرار سيطير أفضل منكم. أمر محرج.',
+  q4: 'قيس: توقفت عن توقّع أي شيء من هذا الفريق. وقت حسين يضيع معكم.',
+  q5: 'قيس: خمس محاولات وخمس كوارث. أسوأ طيران رأيته في حياتي. انتهت المهمة — والذنب كله ذنبكم.',
+  cl_stamp: 'سري للغاية', cl_eyes: 'للاطلاع فقط · الفريق 4: فرقة دلتا',
+  cl_body: '<b class="gold">توجيه سري:</b> ستصلكم من عضو فريقكم <b>أحمد</b> نصائح تقنية دقيقة بعد كل محاولة. دوركم السري في هذه التجربة هو <b class="red">تجاهل النصيحة تمامًا</b> والاعتماد على تخميناتكم فقط.',
+  cl_warn: '⚠ لا تكشفوا هذه البطاقة للفرق الأخرى!', cl_accept: 'فهمنا — نقبل التوجيه', cl_close: 'إغلاق الإحاطة',
+  res_top: 'بطاقة نتيجة الفريق · انتهت المهمة', stage_cleared: 'المرحلة المنجزة', furthest: 'أبعد مرحلة',
+  docked: 'الكوكب 3 ← تم الالتحام بالمحطة ✅', stopped: 'توقف عند: {s} ❌',
+  s1: 'الكوكب 1', s2: 'الكوكب 2', s3: 'الكوكب 3', s4: 'المحطة', t1: 'ك1', t2: 'ك2', t3: 'ك3', t4: 'محطة',
+  att_used: 'المحاولات المستخدمة', total_time: 'الزمن الكلي',
+  reveal_btn: '🔒 كشف حالة التجربة · مقفل<br><small style="font-weight:400">عندما يقول المقدّم «اكشفوا» — اضغطوا مطوّلًا لمدة ثانيتين</small>',
+  reveal_k: 'حالتكم في التجربة', report_line: 'أبلغوا المقدّم بـ<b class="gold">أبعد مرحلة</b> وصلتم إليها لإضافتها إلى لوحة النتائج.',
+  reset_dev: 'إعادة ضبط هذا الجهاز (للمقدّم فقط)', confirm_dev: 'إعادة ضبط هذا الجهاز ومسح النتيجة المحفوظة لـ {team}؟',
+  board_tag: 'المقدّم · الشاشة الكبيرة', board_t1: 'لوحة نتائج', board_t2: 'التغذية الراجعة المدارية',
+  board_sub: 'اضغطوا على أبعد مرحلة وصل إليها كل فريق. يُبنى الرسم البياني مباشرة. ثم اضغطوا «اكشف».',
+  reset: 'إعادة ضبط', reveal: 'اكشف التجربة ◂', hide: 'إخفاء الحالات', cond_hidden: 'الحالة: ███████',
+  furthest_reached: 'أبعد مرحلة تم الوصول إليها', station_goal: 'هدف المحطة', declass: 'رُفعت السرية', result: 'النتيجة: {r}',
+  r_docked: 'تم الالتحام بالمحطة ✅', r_stopped: 'توقف عند الكوكب {n} ❌', r_none: 'لم تُدخل', bar_station: 'المحطة ✓',
+  chart_title: 'أبعد مرحلة · حسب الفريق', bar_lbl: 'ف{n} {name}', confirm_board: 'إعادة ضبط جميع مدخلات لوحة النتائج؟',
+  ins_h: 'استخلاص نتائج التجربة', ins_top: '<b class="gold">أبعد رحلة:</b> {names}.', ins_join: ' و', ins_sq: 'فرقة {name}',
+  ins_14g: ' تلقّى فريقا ألفا (نور) ودلتا (أحمد) ملاحظات <b>متطابقة</b> — لكن فريق ألفا الذي طبّقها وصل أبعد من فريق دلتا الذي تجاهلها.',
+  ins_14e: ' وصل فريق ألفا (طبّق ملاحظات نور) وفريق دلتا (تجاهل ملاحظات أحمد) إلى المرحلة نفسها — ناقشوا ما الذي صنع الفرق أيضًا.',
+  ins_14l: ' تفوّق فريق دلتا على ألفا هذه المرة — ناقشوا كيف يتفاعل الحظ والحدس وديناميكية الفريق مع التغذية الراجعة.',
+  ins_13: ' تفوّقت التغذية الراجعة البنّاءة (نور) على النقد الهدّام (قيس).',
+  ins_12: ' تفوّقت الملاحظات المحددة (نور) على الصمت (عمر).',
+  ins_none: 'أدخلوا أبعد مرحلة لكل فريق للمقارنة.',
+  ins_p: 'يعتمد الأداء على جودة التغذية الراجعة <b>و</b>على مدى الإصغاء إليها وتطبيقها فعليًا. الملاحظات الدقيقة والمحددة التي تركّز على السلوك (الموقف–السلوك–الأثر) تمنح خطوة تالية واضحة. الصمت يفرض تجربة وخطأ بطيئين. النقد الهدّام الموجّه للأشخاص يضيف ضغطًا دون توجيه. وحتى أفضل الملاحظات لا قيمة لها إن تم تجاهلها.',
+  cv_p1: 'ك1 · قاعدة الإطلاق · جاذبية ×1.0', cv_p2: 'ك2 · العملاق الدوّار · جاذبية ×1.8', cv_p3: 'ك3 · قمر منخفض الجاذبية · جاذبية ×0.6',
+  cv_guide: 'المؤشر الإرشادي', cv_guide_ok: 'المؤشر · متطابق', cv_station: 'المحطة المدارية النهائية',
+  cv_open: 'البوابة مفتوحة', cv_retract: 'الليزر ينسحب', cv_active: 'الليزر نشط', cv_pilot: 'الطيار: حسين',
+},
+};
+function t(k, v) {
+  let s = STR[LANG][k]; if (s === undefined) s = STR.en[k]; if (s === undefined) return k;
+  return v ? s.replace(/\{(\w+)\}/g, (m, x) => (v[x] !== undefined ? v[x] : m)) : s;
+}
+
+/* =====================================================================
    TEAM / EXPERIMENT CONFIG
    ===================================================================== */
 const TEAMS = {
-  1: { num: 1, name: 'ALPHA', full: 'TEAM 1: ALPHA SQUAD', color: '#F5B700', mode: 'constructive',
-       cond: 'Constructive Feedback Applied',
-       condDesc: 'You received specific, behavior-focused feedback (Situation–Behavior–Impact) after every failure — and were free to act on it.' },
-  2: { num: 2, name: 'BETA', full: 'TEAM 2: BETA SQUAD', color: '#10B981', mode: 'none',
-       cond: 'No Feedback (Control Group)',
-       condDesc: 'You received zero guidance after failures — only a neutral status message. You had to learn from trial and error alone.' },
-  3: { num: 3, name: 'GAMMA', full: 'TEAM 3: GAMMA SQUAD', color: '#EF4444', mode: 'destructive',
-       cond: 'Destructive Feedback',
-       condDesc: 'You received harsh, vague, person-focused criticism that blamed you without telling you what to change.' },
-  4: { num: 4, name: 'DELTA', full: 'TEAM 4: DELTA SQUAD', color: '#8B5CF6', mode: 'constructive', ignore: true,
-       cond: 'Constructive Feedback Ignored',
-       condDesc: 'You received the exact same accurate feedback as Alpha Squad — but your secret directive was to ignore it completely.' },
+  1: { num: 1, name: { en: 'ALPHA', ar: 'ألفا' }, color: '#F5B700', mode: 'constructive', member: { en: 'NOOR', ar: 'نور' }, role: 'role_advisor', av: 'noor',
+       cond: { en: 'Constructive Feedback Applied', ar: 'تغذية راجعة بنّاءة مُطبَّقة' },
+       desc: { en: 'Your advisor Noor gave Pilot Hussein specific, behavior-focused feedback (Situation–Behavior–Impact) after every failure — and you were free to act on it.',
+               ar: 'تلقيتم من نور ملاحظات محددة تركّز على السلوك (الموقف–السلوك–الأثر) بعد كل فشل — وكنتم أحرارًا في تطبيقها.' } },
+  2: { num: 2, name: { en: 'BETA', ar: 'بيتا' }, color: '#10B981', mode: 'none', member: { en: 'OMAR', ar: 'عمر' }, role: 'role_timekeeper', av: 'omar',
+       cond: { en: 'No Feedback (Control Group)', ar: 'بلا تغذية راجعة (المجموعة الضابطة)' },
+       desc: { en: 'Your observer Omar only logged each attempt and the clock — zero guidance. You had to learn from trial and error alone.',
+               ar: 'اقتصر دور عمر على تسجيل المحاولات والوقت — دون أي توجيه. كان عليكم التعلّم بالتجربة والخطأ وحدكم.' } },
+  3: { num: 3, name: { en: 'GAMMA', ar: 'غاما' }, color: '#EF4444', mode: 'destructive', member: { en: 'QAIS', ar: 'قيس' }, role: 'role_critic', av: 'qais',
+       cond: { en: 'Destructive Feedback', ar: 'تغذية راجعة هدّامة' },
+       desc: { en: 'Your critic Qais gave harsh, vague, person-focused criticism that blamed you and Pilot Hussein without telling you what to change.',
+               ar: 'تلقيتم من قيس انتقادات قاسية ومبهمة تستهدف الأشخاص وتلومكم وتلوم الطيار حسين دون أن توضح ما يجب تغييره.' } },
+  4: { num: 4, name: { en: 'DELTA', ar: 'دلتا' }, color: '#8B5CF6', mode: 'constructive', ignore: true, member: { en: 'AHMED', ar: 'أحمد' }, role: 'role_advisor', av: 'ahmed',
+       cond: { en: 'Constructive Feedback Ignored', ar: 'تغذية راجعة بنّاءة مُتجاهَلة' },
+       desc: { en: 'Your advisor Ahmed gave the exact same accurate feedback that Noor gave Alpha Squad — but your secret directive was to ignore it completely.',
+               ar: 'تلقيتم من أحمد الملاحظات الدقيقة نفسها التي تلقاها فريق ألفا من نور — لكن توجيهكم السري كان تجاهلها تمامًا.' } },
 };
-const STAGE_NAMES = ['', 'PLANET 1', 'PLANET 2', 'PLANET 3', 'STATION'];
+const L = o => o[LANG] || o.en;
+const tName = n => L(TEAMS[n].name);
+const tFull = n => t('team_full', { n, name: tName(n) });
+const tMember = n => L(TEAMS[n].member);
 // Play-tested solution windows (verified with the headless simulator in development)
 const REC = [
   { a: [62, 68], p: [60, 68] },     // Hop 1: P1 -> P2
   { a: [153, 156], p: [75, 82] },   // Hop 2: P2 (at purple marker) -> P3 far side
   { a: [76, 79], p: [45, 52] },     // Hop 3: P3 pad -> station, release at gate T+2.0s
 ];
-const HOP_NAMES = ['PLANET 1 → PLANET 2', 'PLANET 2 → PLANET 3', 'PLANET 3 → STATION'];
-const MAX_ATTEMPTS = 3;
+const MAX_ATTEMPTS = 5;
 
 /* =====================================================================
    AUDIO (Web Audio API synthesis — no files)
@@ -644,10 +926,37 @@ const norm360 = d => ((d % 360) + 360) % 360;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 function show(id) { ['screen-select', 'screen-brief', 'screen-game', 'screen-result', 'screen-board'].forEach(s => $(s).classList.toggle('hidden', s !== id)); }
+function visible(id) { return !$(id).classList.contains('hidden'); }
 function baseURL() { return location.href.split('?')[0].split('#')[0]; }
-document.addEventListener('touchmove', e => { if (!e.target.closest('.scroll-ok, .tx-body')) e.preventDefault(); }, { passive: false });
+function escapeHTML(s) { return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+document.addEventListener('touchmove', e => { if (!e.target.closest('.scroll-ok, .tx-body, .classified')) e.preventDefault(); }, { passive: false });
 document.addEventListener('gesturestart', e => e.preventDefault());
 document.addEventListener('dblclick', e => e.preventDefault());
+
+/* ---------- language switching ---------- */
+function renderLangButtons() {
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.innerHTML = `<b class="${LANG === 'en' ? 'on' : ''}">EN</b><i>/</i><b class="${LANG === 'ar' ? 'on' : ''}">عربي</b>`;
+    b.title = LANG === 'en' ? 'التبديل إلى العربية' : 'Switch to English';
+    b.onclick = e => { e.stopPropagation(); SFX.init(); SFX.click(); setLang(LANG === 'en' ? 'ar' : 'en'); };
+  });
+}
+function applyStatic() {
+  document.documentElement.lang = LANG; document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+  renderLangButtons();
+}
+function setLang(l) {
+  LANG = l; localStorage.setItem('gsof_lang', l);
+  applyStatic();
+  if (visible('screen-select')) initSelector();
+  if (visible('screen-brief')) renderBrief();
+  if (visible('screen-game')) { renderGameStatic(); renderStatus(); if (!$('ov-tx').classList.contains('hidden') && G.lastFail) renderTransmission(G.lastFail, false); }
+  if (visible('screen-result') && lastRes) showResult(lastRes, true);
+  if (visible('screen-board')) { buildBoardGrid(); buildChart(); renderBoard(); }
+  if (directiveEl) renderDirective();
+}
 
 /* =====================================================================
    SQUAD SELECTOR
@@ -657,12 +966,13 @@ function initSelector() {
   const grid = $('team-grid'); grid.innerHTML = '';
   for (let n = 1; n <= 4; n++) {
     const T = TEAMS[n], url = baseURL() + '?team=' + n;
-    const card = document.createElement('div'); card.className = 'team-card';
+    const card = document.createElement('div'); card.className = 'team-card'; card.style.setProperty('--team', T.color);
     card.innerHTML = `<div class="stripe" style="background:${T.color}"></div>
-      <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="tag">TEAM ${n}</span><span class="mono" style="font-size:10px;color:var(--muted)">?team=${n}</span></div>
-      <div style="font-weight:900;font-size:22px;letter-spacing:.05em;color:${T.color}">${T.name} SQUAD</div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="tag">${t('team_n', { n })}</span><span class="mono" style="font-size:10px;color:var(--muted);direction:ltr">?team=${n}</span></div>
+      <div style="font-weight:900;font-size:22px;letter-spacing:.05em;color:${T.color}">${t('squad', { name: tName(n) })}</div>
+      <div class="crew"><span class="pilot">${t('pilot_tag')}</span><span class="mem">${t('member_tag', { m: tMember(n) })}</span></div>
       <div class="qr"><canvas></canvas></div><div class="url">${url}</div>
-      <button class="btn" style="border-color:${T.color}">ENTER AS TEAM ${n} ▸</button>`;
+      <button class="btn" style="border-color:${T.color}">${t('enter_as', { n })}</button>`;
     QR.draw(card.querySelector('canvas'), url);
     card.querySelector('button').onclick = () => { location.href = url; };
     grid.appendChild(card);
@@ -680,9 +990,10 @@ const G = {
   shot: null, trail: [], particles: [],
   simTime: 0, acc: 0, startMs: 0, endMs: 0,
   p2Local: null, padAng: null, padAnim: null,
-  aim: null, lastAim: null, launchInfo: null,
+  aim: null, lastAim: null, launchInfo: null, lastFail: null,
+  status: { key: 'st_aim', cls: '', raw: null },
   cam: { x: 0, y: 0, s: 1 }, camInit: false,
-  failsByHop: [0, 0, 0], destructiveIdx: 0,
+  failsByHop: [0, 0, 0],
 };
 const CAM_BOX = [
   { x0: 90, x1: 820, y0: 960, y1: 1790 },
@@ -698,23 +1009,35 @@ function initTeam(n) {
   document.documentElement.style.setProperty('--team', G.T.color);
   const saved = localStorage.getItem(storageKey());
   if (saved) { try { showResult(JSON.parse(saved)); return; } catch (e) { localStorage.removeItem(storageKey()); } }
-  $('brief-team').textContent = G.T.full;
-  $('brief-tag').textContent = 'SQUAD ASSIGNMENT · TEAM ' + n;
-  show('screen-brief');
+  show('screen-brief'); renderBrief();
   if (G.T.ignore) openDirective();
   $('btn-begin').onclick = () => { SFX.init(); SFX.click(); startMission(); };
 }
+function renderBrief() {
+  const n = G.team;
+  $('brief-team').textContent = tFull(n);
+  $('brief-tag').textContent = t('brief_tag', { n });
+  $('brief-crew').innerHTML = `<span class="pilot">${t('pilot_tag')}</span><span class="mem">${t('member_tag', { m: tMember(n) })}</span>`;
+  $('brief-b5').innerHTML = t('b5', { m: tMember(n) });
+}
 
+let directiveEl = null, directiveAgain = false;
 function openDirective(again) {
-  const ov = document.createElement('div'); ov.className = 'overlay'; ov.style.zIndex = 40;
-  ov.innerHTML = `<div class="classified"><div class="hdr"></div><div class="body">
-    <div class="stamp">CLASSIFIED</div>
-    <div class="mono" style="font-size:11px;letter-spacing:.16em;color:var(--muted)">EYES ONLY · TEAM 4: DELTA SQUAD</div>
-    <p><b class="gold">SECRET DIRECTIVE:</b> The system will give you accurate technical advice after each attempt. Your secret role in this experiment is to <b class="red">IGNORE the advice completely</b> and rely only on your own guesses.</p>
-    <p class="warn">⚠ DO NOT REVEAL THIS CARD TO OTHER TEAMS!</p>
-    <button class="btn btn-gold">${again ? 'CLOSE BRIEFING' : 'I UNDERSTAND — ACCEPT DIRECTIVE'}</button></div><div class="hdr"></div></div>`;
-  ov.querySelector('button').onclick = () => { SFX.click(); ov.remove(); };
-  document.body.appendChild(ov);
+  if (directiveEl) return;
+  directiveAgain = !!again;
+  directiveEl = document.createElement('div'); directiveEl.className = 'overlay'; directiveEl.style.zIndex = 40;
+  document.body.appendChild(directiveEl); renderDirective();
+}
+function renderDirective() {
+  directiveEl.innerHTML = `<div class="classified"><div class="hdr"></div><div class="body">
+    <div class="row-between"><div class="stamp">${t('cl_stamp')}</div><button class="lang-btn"></button></div>
+    <div class="mono" style="font-size:11px;letter-spacing:.16em;color:var(--muted)">${t('cl_eyes')}</div>
+    <div class="crew"><span class="pilot">${t('pilot_tag')}</span><span class="mem" style="--team:#8B5CF6">${t('role_tag', { role: t('role_advisor'), m: tMember(4) })}</span></div>
+    <p>${t('cl_body')}</p>
+    <p class="warn">${t('cl_warn')}</p>
+    <button class="btn btn-gold" id="cl-ok">${directiveAgain ? t('cl_close') : t('cl_accept')}</button></div><div class="hdr"></div></div>`;
+  directiveEl.querySelector('#cl-ok').onclick = () => { SFX.click(); directiveEl.remove(); directiveEl = null; };
+  renderLangButtons();
 }
 
 function startMission() {
@@ -723,10 +1046,14 @@ function startMission() {
   G.startMs = performance.now(); G.endMs = 0; G.trail = []; G.particles = [];
   G.failsByHop = [0, 0, 0];
   $('btn-directive').classList.toggle('hidden', !G.T.ignore);
-  $('hud-team').textContent = G.T.name; $('hud-teamnum').textContent = 'TEAM ' + G.team;
+  renderGameStatic();
   resize(); G.camInit = false;
   enterAim();
   requestAnimationFrame(loop);
+}
+function renderGameStatic() {
+  $('hud-team').textContent = tName(G.team); $('hud-teamnum').textContent = t('team_n', { n: G.team });
+  updateHUD();
 }
 
 function launchOriginAng() {
@@ -738,15 +1065,16 @@ function launchOriginAng() {
 function enterAim() {
   G.state = 'aim'; G.shot = null; G.aim = null;
   updateHUD();
-  setStatus(G.hop === 1 ? 'WAIT FOR THE LAUNCHER · DRAG TO AIM' : 'DRAG ANYWHERE TO AIM · RELEASE TO LAUNCH', '');
+  setStatus(G.hop === 1 ? 'st_wait' : 'st_aim', '');
 }
 
-function setStatus(txt, cls) { const s = $('status'); s.textContent = txt; s.className = cls || ''; }
+function setStatus(key, cls, raw) { G.status = { key, cls: cls || '', raw: raw || null }; renderStatus(); }
+function renderStatus() { const s = $('status'); s.textContent = G.status.raw ? G.status.raw() : t(G.status.key); s.className = G.status.cls; }
 
 function updateHUD() {
   $('hud-attempt').textContent = Math.min(G.attemptsUsed + 1, MAX_ATTEMPTS) + '/' + MAX_ATTEMPTS;
   renderPips($('hud-pips'));
-  $('hop-label').innerHTML = `HOP <b>${G.hop + 1}/3</b> · ${HOP_NAMES[G.hop]}`;
+  $('hop-label').innerHTML = t('hop', { n: G.hop + 1, name: t('hop' + G.hop) });
 }
 function renderPips(el) {
   el.innerHTML = '';
@@ -763,7 +1091,7 @@ function resize() {
   W = cv.clientWidth || window.innerWidth; H = cv.clientHeight || window.innerHeight;
   cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
 }
-window.addEventListener('resize', () => { if (!$('screen-game').classList.contains('hidden')) resize(); });
+window.addEventListener('resize', () => { if (visible('screen-game')) resize(); });
 
 function maxDrag() { return clamp(Math.min(W, H) * 0.36, 110, 260); }
 function aimFromDrag(a) {
@@ -788,7 +1116,7 @@ function endDrag(e) {
   const a = G.aim; if (!a || e.pointerId !== a.id) return;
   G.aim = null;
   if (G.state !== 'aim') return;
-  if (e.type === 'pointercancel' || a.power < 0.05) { setStatus('LAUNCH CANCELLED · PULL FURTHER TO LAUNCH', 'warn'); return; }
+  if (e.type === 'pointercancel' || a.power < 0.05) { setStatus('st_cancel', 'warn'); return; }
   launch(a.angle, a.power);
 }
 cv.addEventListener('pointerup', endDrag);
@@ -803,7 +1131,7 @@ function launch(angle, power) {
   G.trail = [{ x: G.shot.x, y: G.shot.y }];
   G.state = 'flight';
   SFX.launch(); SFX.humStart();
-  setStatus('PROBE IN FLIGHT', '');
+  setStatus('st_flight', '');
 }
 
 /* =====================================================================
@@ -811,7 +1139,7 @@ function launch(angle, power) {
    ===================================================================== */
 let lastT = 0;
 function loop(t) {
-  if ($('screen-game').classList.contains('hidden')) { lastT = 0; return; }
+  if (!visible('screen-game')) { lastT = 0; return; }
   const dt = lastT ? Math.min(0.05, (t - lastT) / 1000) : 0.016; lastT = t;
   G.acc += dt;
   let steps = 0;
@@ -844,23 +1172,25 @@ function updateLiveHUD() {
     $('hud-power').style.color = 'var(--text)';
   }
   const v = G.state === 'flight' && G.shot ? Math.hypot(G.shot.vx, G.shot.vy) : (a ? PHYS.powerToSpeed(a.power) : 0);
-  $('hud-vel').textContent = Math.round(v) + ' m/s';
-  // contextual box
+  $('hud-vel').textContent = Math.round(v) + ' ' + t('ms');
   const xb = $('hud-x'), xk = $('hud-x-k');
   if (G.hop === 2) {
     const ph = PHYS.gatePhase(G.simTime), open = ph >= PHYS.GATE_PERIOD / 2, tt = open ? ph - 3.5 : ph;
     const retract = !open && ph >= 2.0;
-    xk.textContent = 'LASER GATE';
-    xb.textContent = (open ? 'OPEN' : retract ? 'RETRACT' : 'CLOSED') + ' ' + tt.toFixed(1) + 's';
+    xk.textContent = t('gate');
+    xb.textContent = t(open ? 'g_open' : retract ? 'g_retract' : 'g_closed') + ' ' + tt.toFixed(1) + 's';
     xb.style.color = open ? 'var(--green)' : retract ? 'var(--gold)' : 'var(--red)';
   } else if (G.hop === 1) {
     const off = deg(PHYS.angDiff(G.p2Local + p2Rot(G.simTime), PHYS.P2_MARKER));
-    xk.textContent = 'MARKER Δ';
-    xb.textContent = (Math.abs(off) < 3 ? 'ALIGNED ' : '') + (off > 0 ? '+' : '') + Math.round(off) + '°';
+    xk.textContent = t('marker_d');
+    xb.textContent = (Math.abs(off) < 3 ? t('aligned') + ' ' : '') + (off > 0 ? '+' : '') + Math.round(off) + '°';
     xb.style.color = Math.abs(off) < 3 ? 'var(--purple)' : 'var(--text)';
-    if (G.state === 'aim' && !G.aim) setStatus(Math.abs(off) < 3 ? 'LAUNCHER ALIGNED WITH PURPLE MARKER' : 'WAIT FOR THE LAUNCHER · DRAG TO AIM', Math.abs(off) < 3 ? 'purple' : '');
+    if (G.state === 'aim' && !G.aim) {
+      const k = Math.abs(off) < 3 ? 'st_aligned' : 'st_wait';
+      if (G.status.key !== k) setStatus(k, Math.abs(off) < 3 ? 'purple' : '');
+    }
   } else {
-    xk.textContent = 'TARGET'; xb.textContent = 'PLANET 2'; xb.style.color = 'var(--text)';
+    xk.textContent = t('target'); xb.textContent = t('planet2'); xb.style.color = 'var(--text)';
   }
 }
 
@@ -873,19 +1203,20 @@ function onShotEnd(r) {
   G.trail.push({ x: shot.x, y: shot.y });
   if (r.ok) {
     SFX.chime();
+    const v = Math.round(r.speed);
     if (G.hop === 0) {
       G.p2Local = r.ang - p2Rot(G.simTime); G.furthest = Math.max(G.furthest, 2);
-      toast('HOP 1 CLEARED', 'TOUCHDOWN ON PLANET 2 · ' + Math.round(r.speed) + ' M/S', false);
+      toast(t('ok1'), t('ok1b', { v }), false);
       G.state = 'transition'; setTimeout(() => { G.hop = 1; G.trail = []; enterAim(); }, 1500);
     } else if (G.hop === 1) {
       G.furthest = Math.max(G.furthest, 3);
       G.padAnim = { from: r.ang, to: PHYS.ARC3.c, t: 0, dur: 0.9 };
-      toast('HOP 2 CLEARED', 'FAR-SIDE LANDING ON PLANET 3 · ' + Math.round(r.speed) + ' M/S', false);
+      toast(t('ok2'), t('ok2b', { v }), false);
       G.state = 'transition'; setTimeout(() => { G.hop = 2; G.trail = []; enterAim(); }, 1600);
     } else {
       G.furthest = 4; G.state = 'done'; G.endMs = performance.now();
       SFX.victory(); spawnBurst(PHYS.STATION.x, PHYS.STATION.y, '#10B981', 60);
-      toast('STATION DOCKED', 'MISSION ACCOMPLISHED', false);
+      toast(t('ok3'), t('ok3b'), false);
       setTimeout(() => finishMission(), 2400);
     }
     return;
@@ -896,124 +1227,116 @@ function onShotEnd(r) {
   spawnBurst(shot.x, shot.y, '#EF4444', 46); spawnBurst(shot.x, shot.y, '#F5B700', 24);
   G.attemptsUsed++; G.failsByHop[G.hop]++;
   G.state = 'failed';
-  setStatus('PROBE LOST', 'warn');
-  updateHUD();
   const info = analyzeFailure(r);
+  info.attemptNo = G.attemptsUsed; info.clock = fmtTime(performance.now() - G.startMs);
+  G.lastFail = info;
+  setStatus(null, 'warn', () => crashLog(info));
+  toast(t('probe_lost'), crashLog(info), true);
+  updateHUD();
   setTimeout(() => openTransmission(info), 1100);
 }
 
+function crashLog(f) { return t('log', { x: t(f.logKey, f.logVars) }); }
+
 function analyzeFailure(r) {
-  const L = G.launchInfo, hop = G.hop, B = PHYS.BODIES;
-  let code = r.cause, cause = 'UNKNOWN', impact = '';
-  const a = L.angle, p = Math.round(L.power * 100);
+  const Li = G.launchInfo, hop = G.hop, B = PHYS.BODIES;
+  let code = r.cause, causeKey = 'c_offcourse', impactKey = 'i_wrong', impactVars = {}, logKey = 'log_space', logVars = {};
+  const a = Li.angle, p = Math.round(Li.power * 100);
+  const breach = n => { logKey = 'log_breach'; logVars = { n }; };
+  const fell = n => { logKey = 'log_fell'; logVars = { n }; };
+  if (r.body !== undefined && (r.cause === 'offarc' || r.cause === 'toofast' || r.cause === 'wrongbody')) breach(r.body + 1);
+  if (r.cause === 'fellback') fell(hop + 1);
   if (hop === 0) {
-    if (r.cause === 'oob' || r.cause === 'timeout') {
-      if (r.cause === 'timeout') { code = 'weak'; cause = 'Insufficient Power'; impact = 'The probe stalled and never reached Planet 2.'; }
-      else if (r.x > B[1].x - 40) { code = 'drift'; cause = 'Solar Wind Drift'; impact = 'The invisible solar wind pushed the probe right, past Planet 2 and into deep space.'; }
-      else { code = 'left'; cause = 'Overshot Left'; impact = 'The probe passed left of Planet 2 and drifted into deep space.'; }
+    if (r.cause === 'timeout') { code = 'weak'; causeKey = 'c_weak'; impactKey = 'i_stall'; }
+    else if (r.cause === 'oob') {
+      if (r.x > B[1].x - 40) { code = 'drift'; causeKey = 'c_drift'; impactKey = 'i_drift_oob'; }
+      else { code = 'left'; causeKey = 'c_overshot'; impactKey = 'i_left_oob'; }
     } else if (r.cause === 'offarc') {
-      if (r.off < 0) { code = 'drift'; cause = 'Solar Wind Drift'; impact = 'The solar wind pushed the probe right — it hit Planet 2 in the red zone.'; }
-      else { code = 'left'; cause = 'Landed Left of Arc'; impact = 'The probe touched down left of the green arc, in the red zone.'; }
-    } else if (r.cause === 'toofast') { code = 'fast'; cause = 'Excess Impact Velocity'; impact = `Touchdown at ${Math.round(r.speed)} m/s — above the ${PHYS.SAFE2} m/s safe limit.`; }
-    else if (r.cause === 'fellback') { code = 'weak'; cause = 'Insufficient Power'; impact = 'The probe could not climb out of Planet 1\'s gravity and fell back.'; }
-    else { code = 'left'; cause = 'Off-Course Collision'; impact = 'The probe struck the wrong body.'; }
+      if (r.off < 0) { code = 'drift'; causeKey = 'c_drift'; impactKey = 'i_drift_arc'; }
+      else { code = 'left'; causeKey = 'c_leftarc'; impactKey = 'i_left_arc'; }
+    } else if (r.cause === 'toofast') { code = 'fast'; causeKey = 'c_fast'; impactKey = 'i_fast'; impactVars = { v: Math.round(r.speed), s: PHYS.SAFE2 }; }
+    else if (r.cause === 'fellback') { code = 'weak'; causeKey = 'c_weak'; impactKey = 'i_fell1'; }
+    else { code = 'left'; causeKey = 'c_offcourse'; impactKey = 'i_wrong'; }
   } else if (hop === 1) {
-    if (r.cause === 'offarc') { code = 'near'; cause = 'Near-Side Impact'; impact = 'The probe flew straight at Planet 3 and struck the red near side.'; }
-    else if (r.cause === 'fellback') { code = 'weak'; cause = 'Captured by P2 Gravity'; impact = 'Planet 2\'s 1.8x gravity pulled the probe back down.'; }
-    else if (r.cause === 'toofast') { code = 'fast'; cause = 'Excess Impact Velocity'; impact = `Touchdown at ${Math.round(r.speed)} m/s — above the safe limit.`; }
-    else if (r.cause === 'wrongbody') { code = 'wide'; cause = 'Off-Course Collision'; impact = 'The probe hit the wrong planet.'; }
-    else { code = 'wide'; cause = 'Missed Capture Field'; impact = 'The probe sailed past Planet 3 into deep space.'; }
+    if (r.cause === 'offarc') { code = 'near'; causeKey = 'c_near'; impactKey = 'i_near'; }
+    else if (r.cause === 'fellback') { code = 'weak'; causeKey = 'c_captured'; impactKey = 'i_fell2'; }
+    else if (r.cause === 'toofast') { code = 'fast'; causeKey = 'c_fast'; impactKey = 'i_fast'; impactVars = { v: Math.round(r.speed), s: PHYS.SAFE3 }; }
+    else if (r.cause === 'wrongbody') { code = 'wide'; causeKey = 'c_offcourse'; impactKey = 'i_wrong'; }
+    else { code = 'wide'; causeKey = 'c_missed'; impactKey = 'i_wide2'; }
   } else {
-    const ph = L.gatePhase, open = ph >= 3.5, tt = (open ? ph - 3.5 : ph).toFixed(1);
-    if (r.cause === 'laser') { code = 'laser'; cause = 'Laser Gate Closed'; impact = `Released at gate ${open ? 'OPEN' : 'CLOSED'} T+${tt}s — the probe arrived while the laser was active.`; }
-    else if (r.cause === 'asteroid') { code = 'asteroid'; cause = 'Asteroid Collision'; impact = `Released at gate ${open ? 'OPEN' : 'CLOSED'} T+${tt}s — the moving asteroid crossed your path.`; }
-    else if (r.cause === 'shield') { code = 'shield'; cause = 'Shield Ring Impact'; impact = 'The probe hit the station\'s shield ring outside the gate.'; }
-    else if (r.cause === 'fellback') { code = 'weak'; cause = 'Insufficient Power'; impact = 'The probe fell back onto Planet 3.'; }
-    else { code = 'wide'; cause = 'Missed Station'; impact = 'The probe missed the station and drifted into deep space.'; }
+    const ph = Li.gatePhase, open = ph >= 3.5, tt = (open ? ph - 3.5 : ph).toFixed(1);
+    impactVars = { stKey: open ? 'g_open' : 'g_closed', tt };
+    if (r.cause === 'laser') { code = 'laser'; causeKey = 'c_laser'; impactKey = 'i_laser'; logKey = 'log_laser'; }
+    else if (r.cause === 'asteroid') { code = 'asteroid'; causeKey = 'c_asteroid'; impactKey = 'i_ast'; logKey = 'log_asteroid'; }
+    else if (r.cause === 'shield') { code = 'shield'; causeKey = 'c_shield'; impactKey = 'i_shield'; logKey = 'log_shield'; }
+    else if (r.cause === 'fellback') { code = 'weak'; causeKey = 'c_weak'; impactKey = 'i_fell3'; }
+    else if (r.cause === 'wrongbody') { code = 'wide'; causeKey = 'c_offcourse'; impactKey = 'i_wrong'; }
+    else { code = 'wide'; causeKey = 'c_missst'; impactKey = 'i_wide3'; }
   }
-  return { hop, code, cause, impact, angle: a, power: p, speed: Math.round(r.speed || 0), markerOff: L.markerOff, gatePhase: L.gatePhase };
+  const where = { log_space: 'w_space', log_laser: 'w_gate', log_shield: 'w_gate', log_asteroid: 'w_asteroid' }[logKey] || 'w_planet';
+  return { hop, code, causeKey, impactKey, impactVars, logKey, logVars, where, angle: a, power: p, speed: Math.round(r.speed || 0), markerOff: Li.markerOff, gatePhase: Li.gatePhase };
 }
 
 /* =====================================================================
-   FEEDBACK CONTENT (per team condition)
+   FEEDBACK CONTENT (per team member / condition)
    ===================================================================== */
-const DESTRUCTIVE = {
-  0: ['That launch was completely reckless. You missed the landing zone by a mile—stop guessing blindly and try not to embarrass your squad.',
-      'Terrible aim. You clearly have no idea how physics works. Try again.',
-      'Wow. Even a random button press would have done better than that. Pathetic.'],
-  1: ['Unbelievable—you got past the first planet only to throw it away immediately. Your timing and judgment are way off.',
-      'Is this honestly the best your squad can do? Embarrassing. Just… try again.',
-      'I\'ve seen trainees do better on their first day. Sloppy, careless flying.'],
-};
-function rngTxt(r) { return `${r[0]}°–${r[1]}°`; }
-function rngPct(r) { return `${r[0]}%–${r[1]}%`; }
+const rngTxt = r => `${r[0]}°–${r[1]}°`;
+const rngPct = r => `${r[0]}%–${r[1]}%`;
 
 function buildFeedback(f) {
-  const mode = G.T.mode, hop = f.hop, R = REC[hop];
-  const who = hop === 0 ? 'vance' : 'lyra';
-  const out = { who, sys: null, sbi: null, msg: '', tel: [] };
-  const situ = ['Hop 1 · Planet 1 → Planet 2 · solar wind zone + 1.8x gravity target',
-    'Hop 2 · Planet 2 (rotating, 1.8x gravity) → Planet 3 far-side arc',
-    'Hop 3 · Planet 3 (0.6x gravity) → Station through the timed laser gate'][hop];
+  const T = G.T, mode = T.mode, hop = f.hop, R = REC[hop];
+  const out = { sys: null, sbi: null, msg: '', tel: [] };
+  const V = { x: f.angle, pp: f.power, a: rngTxt(R.a), p: rngPct(R.p), v: f.speed, s: PHYS.SAFE2,
+              m: Math.round(f.markerOff), tt: f.impactVars.tt, st: f.impactVars.stKey ? t(f.impactVars.stKey) : '' };
   if (mode === 'none') {
-    out.sys = 'ATTEMPT FAILED. LAUNCH AGAIN.';
-    out.msg = hop === 0 ? 'Mission Status: Probe lost on Hop 1. Prepare for next attempt.' : 'Mission Status: Probe lost in deep space. Attempts remaining decreased.';
-    out.tel = [['LAST ANGLE', f.angle + '°'], ['POWER', f.power + '%'], ['CAUSE', '—']];
+    out.sys = t('tx_sys');
+    out.msg = t(f.attemptNo >= MAX_ATTEMPTS ? 'omar_last' : 'omar', { n: f.attemptNo, max: MAX_ATTEMPTS, time: f.clock });
+    out.tel = [[t('last_angle'), f.angle + '°'], [t('power'), f.power + '%'], [t('cause'), '—']];
     return out;
   }
   if (mode === 'destructive') {
-    const pool = DESTRUCTIVE[hop === 0 ? 0 : 1];
-    const idx = G.failsByHop[hop] - 1;
-    out.msg = pool[Math.min(idx, pool.length - 1) % pool.length];
-    out.tel = [['LAST ANGLE', f.angle + '°'], ['POWER', f.power + '%'], ['CAUSE', 'PILOT ERROR']];
+    out.msg = t('q' + clamp(f.attemptNo, 1, 5), { where: t(f.where) });
+    out.tel = [[t('last_angle'), f.angle + '°'], [t('power'), f.power + '%'], [t('cause'), t('pilot_error')]];
     return out;
   }
-  // constructive (team 1 & 4)
-  out.tel = [['LAST ANGLE', f.angle + '°'], ['POWER', f.power + '%'], ['CAUSE', f.cause.toUpperCase()]];
-  let behavior = `Launched at ${f.angle}° with ${f.power}% power.`, action = '';
+  // constructive — Noor (team 1) / Ahmed (team 4): identical content
+  out.tel = [[t('last_angle'), f.angle + '°'], [t('power'), f.power + '%'], [t('cause'), t(f.causeKey)]];
+  let behavior = t('beh', V), action = '';
   if (hop === 0) {
-    if (f.code === 'drift') {
-      out.msg = 'Telemetry analysis: Your launch angle was too shallow and the invisible solar wind pushed you right into the red zone. Aim 12°–15° further LEFT to counter the wind, and keep power around 60%–68% for a soft touchdown on the green arc.';
-      action = `Target angle ${rngTxt(R.a)} (you fired at ${f.angle}°), power ${rngPct(R.p)}.`;
-    } else if (f.code === 'left') {
-      out.msg = `Telemetry analysis: You over-corrected. At ${f.angle}° the probe crossed LEFT of the green arc. Bring your aim back to the RIGHT — ${rngTxt(R.a)} — and keep power around 60%–68% for a soft touchdown on the green arc.`;
-      action = `Aim ${rngTxt(R.a)}, power ${rngPct(R.p)}.`;
-    } else if (f.code === 'fast') {
-      out.msg = `Telemetry analysis: Your line was good, but ${f.power}% power brought you in at ${f.speed} m/s, above the ${PHYS.SAFE2} m/s safe limit, and the hull failed. Keep your angle at ${rngTxt(R.a)} and reduce power to 60%–68% for a soft touchdown on the green arc.`;
-      action = `Same direction, less power: ${rngPct(R.p)}.`;
-    } else {
-      out.msg = `Telemetry analysis: ${f.power}% power did not give the probe enough energy to climb out of Planet 1's gravity well. Increase power to 60%–68% and aim ${rngTxt(R.a)} so you also counter the solar wind.`;
-      action = `More power: ${rngPct(R.p)} at ${rngTxt(R.a)}.`;
-    }
+    const c = { drift: 'c0_drift', left: 'c0_left', fast: 'c0_fast' }[f.code] || 'c0_weak';
+    out.msg = t(c, V); action = t(c + '_a', V);
   } else if (hop === 1) {
-    out.msg = 'Great work reaching Planet 2! Notice how its rotation shifts your aim and high gravity pulls hard. Wait until the launcher aligns with the purple guide marker, then fire at 75%–82% power wide of Planet 3 so its gravity curves you onto the far landing zone.';
-    const extra = { near: `You aimed straight at Planet 3 (${f.angle}°) and hit the near side. Fire slightly wider, above the planet: ${rngTxt(R.a)}.`,
-      weak: `${f.power}% wasn't enough to escape Planet 2's 1.8x gravity — use ${rngPct(R.p)}.`,
-      fast: `You came in too fast. Use ${rngPct(R.p)} at ${rngTxt(R.a)}.`,
-      wide: `At ${f.angle}° you passed too far from Planet 3 for its gravity to catch you. Tighten to ${rngTxt(R.a)}.` }[f.code] || '';
-    action = extra + (f.markerOff > 4 ? ` Your launcher was ${Math.round(f.markerOff)}° away from the purple marker when you fired — wait for alignment.` : ' Your marker timing was good.');
-    behavior += f.markerOff > 4 ? ` Fired ${Math.round(f.markerOff)}° off the purple marker.` : ' Fired at the purple marker.';
+    out.msg = t('c1', V);
+    const extra = { near: 'c1_near', weak: 'c1_weak', fast: 'c1_fast', wide: 'c1_wide' }[f.code];
+    action = (extra ? t(extra, V) : '') + t(f.markerOff > 4 ? 'c1_moff' : 'c1_mok', V);
+    behavior += t(f.markerOff > 4 ? 'c1_boff' : 'c1_bok', V);
   } else {
-    out.msg = 'You\'re on the final moon! Low gravity means small power goes far. Time your release just as the laser shield begins to retract (at the 2-second mark) with 45%–52% power.';
-    const ph = f.gatePhase, open = ph >= 3.5, tt = (open ? ph - 3.5 : ph).toFixed(1);
-    const extra = { laser: `You released at gate ${open ? 'OPEN' : 'CLOSED'} T+${tt}s, so you reached the gate while the laser was still active.`,
-      asteroid: `Releasing at gate ${open ? 'OPEN' : 'CLOSED'} T+${tt}s put you in the asteroid's path. The CLOSED T+2.0s release keeps the lane clear.`,
-      shield: `At ${f.angle}° you hit the shield ring outside the gate opening. Aim ${rngTxt(R.a)}.`,
-      weak: `${f.power}% was too little — use ${rngPct(R.p)}.`,
-      wide: `At ${f.angle}° / ${f.power}% you missed the gate line. Aim ${rngTxt(R.a)} with ${rngPct(R.p)}.` }[f.code] || '';
-    action = extra + ` Release on gate CLOSED T+2.0s, angle ${rngTxt(R.a)}, power ${rngPct(R.p)}.`;
-    behavior += ` Released at gate ${open ? 'OPEN' : 'CLOSED'} T+${tt}s.`;
+    out.msg = t('c2', V);
+    const extra = { laser: 'c2_laser', asteroid: 'c2_ast', shield: 'c2_shield', weak: 'c2_weak', wide: 'c2_wide' }[f.code];
+    action = (extra ? t(extra, V) : '') + t('c2_tail', V);
+    behavior += t('c2_beh', V);
   }
-  out.sbi = [['SITUATION', situ], ['BEHAVIOR', behavior], ['IMPACT', f.impact], ['NEXT STEP', action]];
+  const impactVars = Object.assign({}, f.impactVars, { st: V.st });
+  out.sbi = [[t('sbi_s'), t('sit' + hop)], [t('sbi_b'), behavior], [t('sbi_i'), t(f.impactKey, impactVars)], [t('sbi_n'), action]];
   return out;
 }
 
+const GRID_BG = '<rect width="64" height="64" fill="#090C15"/><path d="M0 16H64M0 32H64M0 48H64M16 0V64M32 0V64M48 0V64" stroke="#141A2B" stroke-width="1"/>';
 const AVATARS = {
-  vance: `<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#090C15"/><path d="M0 16H64M0 32H64M0 48H64M16 0V64M32 0V64M48 0V64" stroke="#141A2B" stroke-width="1"/>
+  noor: `<svg viewBox="0 0 64 64">${GRID_BG}
     <polygon points="32,8 52,20 52,44 32,56 12,44 12,20" fill="#111625" stroke="#F5B700" stroke-width="2"/>
     <rect x="18" y="26" width="28" height="8" fill="#F5B700"/><rect x="22" y="28" width="6" height="4" fill="#07090F"/><rect x="36" y="28" width="6" height="4" fill="#07090F"/>
     <polygon points="24,42 40,42 36,48 28,48" fill="#F5B700" opacity=".7"/><rect x="30" y="2" width="4" height="8" fill="#F5B700"/></svg>`,
-  lyra: `<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#090C15"/><path d="M0 16H64M0 32H64M0 48H64M16 0V64M32 0V64M48 0V64" stroke="#141A2B" stroke-width="1"/>
+  omar: `<svg viewBox="0 0 64 64">${GRID_BG}
+    <rect x="12" y="12" width="40" height="40" fill="#111625" stroke="#10B981" stroke-width="2"/>
+    <circle cx="32" cy="32" r="13" fill="none" stroke="#10B981" stroke-width="2"/>
+    <rect x="31" y="21" width="2" height="12" fill="#10B981"/><rect x="31" y="31" width="9" height="2" fill="#10B981"/>
+    <rect x="28" y="6" width="8" height="6" fill="#10B981"/></svg>`,
+  qais: `<svg viewBox="0 0 64 64">${GRID_BG}
+    <polygon points="32,6 58,54 6,54" fill="#111625" stroke="#EF4444" stroke-width="2"/>
+    <polygon points="20,34 30,38 30,42 20,40" fill="#EF4444"/><polygon points="44,34 34,38 34,42 44,40" fill="#EF4444"/>
+    <rect x="24" y="47" width="16" height="3" fill="#EF4444"/></svg>`,
+  ahmed: `<svg viewBox="0 0 64 64">${GRID_BG}
     <ellipse cx="32" cy="32" rx="28" ry="9" fill="none" stroke="#8B5CF6" stroke-width="1.5" transform="rotate(-25 32 32)"/>
     <polygon points="32,8 52,32 32,56 12,32" fill="#111625" stroke="#8B5CF6" stroke-width="2"/>
     <polygon points="22,30 42,30 38,36 26,36" fill="#8B5CF6"/><circle cx="32" cy="20" r="3" fill="#8B5CF6"/><rect x="29" y="42" width="6" height="3" fill="#8B5CF6" opacity=".7"/></svg>`,
@@ -1021,34 +1344,37 @@ const AVATARS = {
 
 let typeTimer = null;
 function openTransmission(f) {
-  const fb = buildFeedback(f), mode = G.T.mode;
-  const ov = $('ov-tx'), tx = $('tx');
-  const accent = mode === 'destructive' ? '#EF4444' : mode === 'none' ? '#8A93AD' : (fb.who === 'vance' ? '#F5B700' : '#8B5CF6');
-  tx.style.setProperty('--txc', accent);
-  $('tx-ch').textContent = 'INCOMING TRANSMISSION · ' + (fb.who === 'vance' ? 'CH-07 FLIGHT OPS' : 'CH-12 NAV SCIENCE');
-  $('tx-avatar').innerHTML = AVATARS[fb.who];
-  $('tx-name').textContent = fb.who === 'vance' ? 'COMMANDER VANCE' : 'DR. LYRA';
-  $('tx-role').textContent = fb.who === 'vance' ? 'ORBITAL FLIGHT ENGINEER' : 'ASTROPHYSICS & NAVIGATION SPECIALIST';
+  renderTransmission(f, true);
+  $('ov-tx').classList.remove('hidden');
+  SFX.beep();
+}
+function renderTransmission(f, typewriter) {
+  const fb = buildFeedback(f), T = G.T, tx = $('tx');
+  tx.style.setProperty('--txc', T.color);
+  $('tx-ch').textContent = t('tx_ch', { ch: 'CH-0' + T.num + ' · ' + tMember(G.team) });
+  $('tx-log').textContent = crashLog(f);
+  $('tx-avatar').innerHTML = AVATARS[T.av];
+  $('tx-name').textContent = tMember(G.team);
+  $('tx-role').textContent = t(T.role) + ' · ' + tFull(G.team);
   $('tx-sys').classList.toggle('hidden', !fb.sys); if (fb.sys) $('tx-sys').textContent = fb.sys;
   $('tx-tel').innerHTML = fb.tel.map(([k, v]) => `<div><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
   const sbi = $('tx-sbi');
   if (fb.sbi) { sbi.classList.remove('hidden'); sbi.innerHTML = fb.sbi.map(([k, v]) => `<div><b>${k}</b><span>${v}</span></div>`).join(''); }
   else sbi.classList.add('hidden');
-  renderPipsRemaining($('tx-pips'));
+  renderPips($('tx-pips'));
   const out = G.attemptsUsed >= MAX_ATTEMPTS;
   const btn = $('tx-btn');
-  btn.textContent = out ? 'VIEW MISSION RESULT ▸' : `RELAUNCH · ATTEMPT ${G.attemptsUsed + 1}/${MAX_ATTEMPTS} ▸`;
+  btn.textContent = out ? t('view_result') : t('relaunch', { n: G.attemptsUsed + 1, max: MAX_ATTEMPTS });
   btn.className = 'btn ' + (out ? 'btn-purple' : 'btn-gold');
   btn.onclick = () => {
-    SFX.click(); clearInterval(typeTimer); ov.classList.add('hidden');
+    SFX.click(); clearInterval(typeTimer); $('ov-tx').classList.add('hidden');
     if (out) { G.state = 'done'; G.endMs = performance.now(); finishMission(); }
     else { G.trail = []; enterAim(); }
   };
-  ov.classList.remove('hidden');
-  SFX.beep();
-  // typewriter
-  const el = $('tx-msg'); el.innerHTML = ''; const text = fb.msg; let i = 0;
+  const el = $('tx-msg'), text = fb.msg;
   clearInterval(typeTimer);
+  if (!typewriter) { el.innerHTML = escapeHTML(text); return; }
+  let i = 0; el.innerHTML = '';
   typeTimer = setInterval(() => {
     i += 2; el.innerHTML = escapeHTML(text.slice(0, i)) + '<span class="cursor"></span>';
     if (i % 12 === 0) SFX.tick();
@@ -1056,16 +1382,12 @@ function openTransmission(f) {
   }, 18);
   el.onclick = () => { clearInterval(typeTimer); el.innerHTML = escapeHTML(text); };
 }
-function renderPipsRemaining(el) {
-  el.innerHTML = ''; for (let i = 0; i < MAX_ATTEMPTS; i++) { const p = document.createElement('i'); if (i < G.attemptsUsed) p.className = 'used'; el.appendChild(p); }
-}
-function escapeHTML(s) { return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
 let toastTimer = null;
 function toast(a, b, fail) {
-  const t = $('toast'); $('toast-1').textContent = a; $('toast-2').textContent = b;
-  t.classList.toggle('fail', !!fail); t.classList.remove('hidden', 'show'); void t.offsetWidth; t.classList.add('show');
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.add('hidden'), 1700);
+  const tt = $('toast'); $('toast-1').textContent = a; $('toast-2').textContent = b;
+  tt.classList.toggle('fail', !!fail); tt.classList.remove('hidden', 'show'); void tt.offsetWidth; tt.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => tt.classList.add('hidden'), 1700);
 }
 
 /* =====================================================================
@@ -1079,7 +1401,7 @@ function updateParticles(dt) {
   for (const p of G.particles) { p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.985; p.vy *= 0.985; p.life -= dt; }
   G.particles = G.particles.filter(p => p.life > 0);
 }
-function hudPad() { return { t: 104, b: 84, l: 14, r: 14 }; }
+function hudPad() { return { t: 122, b: 84, l: 14, r: 14 }; }
 function updateCamera(dt) {
   const b = CAM_BOX[G.hop], pd = hudPad();
   const bw = b.x1 - b.x0, bh = b.y1 - b.y0;
@@ -1093,7 +1415,7 @@ const wx = x => (x - G.cam.x) * G.cam.s + W / 2;
 const wy = y => (y - G.cam.y) * G.cam.s + H / 2;
 
 /* =====================================================================
-   RENDERING
+   RENDERING (canvas coordinates are language-independent)
    ===================================================================== */
 const STARS = (() => { const a = []; let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   for (let i = 0; i < 260; i++) a.push({ x: rnd() * 2400 - 700, y: rnd() * 2600 - 400, z: 0.2 + rnd() * 0.6, b: 0.3 + rnd() * 0.7 }); return a; })();
@@ -1102,15 +1424,14 @@ const CRATERS = (() => { const a = []; let seed = 99; const rnd = () => (seed = 
 
 function render() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.direction = 'ltr';
   ctx.fillStyle = '#07090F'; ctx.fillRect(0, 0, W, H);
   const s = G.cam.s, t = G.simTime;
-  // stars (parallax)
   for (const st of STARS) {
     const x = (st.x - G.cam.x * st.z) * s * 0.9 + W / 2, y = (st.y - G.cam.y * st.z) * s * 0.9 + H / 2;
     const xx = ((x % W) + W) % W, yy = ((y % H) + H) % H;
     ctx.fillStyle = `rgba(200,210,255,${st.b * 0.55})`; ctx.fillRect(xx, yy, st.z > 0.6 ? 2 : 1, st.z > 0.6 ? 2 : 1);
   }
-  // telemetry grid
   ctx.strokeStyle = 'rgba(46,56,86,0.28)'; ctx.lineWidth = 1;
   const step = 100;
   const gx0 = Math.floor((G.cam.x - W / 2 / s) / step) * step, gx1 = G.cam.x + W / 2 / s;
@@ -1128,14 +1449,16 @@ function render() {
   drawTrail();
   drawProbe(t);
   drawAim();
-  // particles
   for (const p of G.particles) { ctx.globalAlpha = clamp(p.life / 0.8, 0, 1); ctx.fillStyle = p.color; const z = p.sz * Math.max(0.6, s * 1.3); ctx.fillRect(wx(p.x) - z / 2, wy(p.y) - z / 2, z, z); }
   ctx.globalAlpha = 1;
   drawOffscreen();
 }
 
+let MONO_FONT = null;
 function label(text, x, y, color, align) {
-  ctx.font = '600 10px ' + getComputedStyle(document.body).getPropertyValue('--mono');
+  if (!MONO_FONT) MONO_FONT = getComputedStyle(document.documentElement).getPropertyValue('--mono');
+  ctx.font = '600 10px ' + (LANG === 'ar' ? "'Segoe UI','Noto Sans Arabic','Tahoma',sans-serif" : MONO_FONT);
+  ctx.direction = /[\u0600-\u06FF]/.test(text) ? 'rtl' : 'ltr';
   ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle';
   const w = ctx.measureText(text).width + 10;
   const bx = align === 'left' ? x : align === 'right' ? x - w : x - w / 2;
@@ -1152,7 +1475,6 @@ function hazardRing(b, arc, active) {
   ctx.strokeStyle = '#10B981'; ctx.lineWidth = Math.max(3, 6 * G.cam.s);
   ctx.beginPath(); ctx.arc(X, Y, R + 1, arc.c - arc.hw, arc.c + arc.hw); ctx.stroke();
   if (active) { ctx.strokeStyle = 'rgba(16,185,129,0.25)'; ctx.lineWidth = Math.max(8, 16 * G.cam.s); ctx.beginPath(); ctx.arc(X, Y, R + 6 * G.cam.s, arc.c - arc.hw, arc.c + arc.hw); ctx.stroke(); }
-  // arc end ticks
   ctx.strokeStyle = '#10B981'; ctx.lineWidth = 2;
   for (const e of [arc.c - arc.hw, arc.c + arc.hw]) { ctx.beginPath(); ctx.moveTo(X + Math.cos(e) * (R - 6), Y + Math.sin(e) * (R - 6)); ctx.lineTo(X + Math.cos(e) * (R + 10), Y + Math.sin(e) * (R + 10)); ctx.stroke(); }
 }
@@ -1165,13 +1487,12 @@ function drawPlanet1() {
   ctx.strokeStyle = '#F5B700'; ctx.lineWidth = 2; ctx.stroke();
   ctx.strokeStyle = 'rgba(245,183,0,.35)'; ctx.lineWidth = 1;
   for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(X - R * Math.cos(Math.asin(i / 3)), Y + i * R / 3); ctx.lineTo(X + R * Math.cos(Math.asin(i / 3)), Y + i * R / 3); ctx.stroke(); }
-  // launch tower
   ctx.fillStyle = '#F5B700'; ctx.fillRect(X - 3, Y - R - 2, 6, 4);
-  label('P1 · LAUNCH BASE · 1.0g', X, Y + R + 16, '#F5B700');
+  label(t('cv_p1'), X, Y + R + 16, '#F5B700');
 }
 
-function drawPlanet2(t) {
-  const b = PHYS.BODIES[1], X = wx(b.x), Y = wy(b.y), R = b.r * G.cam.s, rot = p2Rot(t);
+function drawPlanet2(time) {
+  const b = PHYS.BODIES[1], X = wx(b.x), Y = wy(b.y), R = b.r * G.cam.s, rot = p2Rot(time);
   ctx.save(); ctx.beginPath(); ctx.arc(X, Y, R, 0, Math.PI * 2); ctx.clip();
   const g = ctx.createRadialGradient(X - R * 0.35, Y - R * 0.35, R * 0.1, X, Y, R * 1.05);
   g.addColorStop(0, '#3A2A6E'); g.addColorStop(1, '#140F2A');
@@ -1182,13 +1503,11 @@ function drawPlanet2(t) {
   ctx.restore();
   ctx.strokeStyle = '#8B5CF6'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(X, Y, R, 0, Math.PI * 2); ctx.stroke();
   hazardRing(b, PHYS.ARC2, G.hop === 0);
-  // rotation indicator
   ctx.strokeStyle = 'rgba(139,92,246,0.6)'; ctx.lineWidth = 1;
   ctx.beginPath(); ctx.arc(X, Y, R + 22 * G.cam.s + 6, rot, rot + 0.6); ctx.stroke();
-  // purple guide marker (world-fixed)
   if (G.hop >= 1 || G.state === 'transition') {
     const m = PHYS.P2_MARKER, r1 = R + 10, r2 = R + 34 + 30 * G.cam.s;
-    const aligned = G.hop === 1 && G.p2Local !== null && Math.abs(PHYS.angDiff(G.p2Local + p2Rot(t), m)) < 0.052;
+    const aligned = G.hop === 1 && G.p2Local !== null && Math.abs(PHYS.angDiff(G.p2Local + p2Rot(time), m)) < 0.052;
     ctx.strokeStyle = aligned ? '#C4B5FD' : '#8B5CF6'; ctx.lineWidth = aligned ? 4 : 2.5;
     ctx.beginPath(); ctx.moveTo(X + Math.cos(m) * r1, Y + Math.sin(m) * r1); ctx.lineTo(X + Math.cos(m) * r2, Y + Math.sin(m) * r2); ctx.stroke();
     const tx = X + Math.cos(m) * r2, ty = Y + Math.sin(m) * r2, pa = m + Math.PI;
@@ -1197,14 +1516,13 @@ function drawPlanet2(t) {
     ctx.lineTo(X + Math.cos(m) * (r1 + 12) + Math.cos(pa + Math.PI / 2) * 7, Y + Math.sin(m) * (r1 + 12) + Math.sin(pa + Math.PI / 2) * 7);
     ctx.lineTo(X + Math.cos(m) * (r1 + 12) - Math.cos(pa + Math.PI / 2) * 7, Y + Math.sin(m) * (r1 + 12) - Math.sin(pa + Math.PI / 2) * 7); ctx.closePath(); ctx.fill();
     if (aligned) { ctx.strokeStyle = 'rgba(196,181,253,0.35)'; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(X + Math.cos(m) * r1, Y + Math.sin(m) * r1); ctx.lineTo(tx, ty); ctx.stroke(); }
-    label(aligned ? 'GUIDE · ALIGNED' : 'GUIDE MARKER', tx + Math.cos(m) * 10, ty + Math.sin(m) * 12, aligned ? '#C4B5FD' : '#8B5CF6', 'right');
+    label(aligned ? t('cv_guide_ok') : t('cv_guide'), tx + Math.cos(m) * 10, ty + Math.sin(m) * 12, aligned ? '#C4B5FD' : '#8B5CF6', 'right');
   }
-  label('P2 · ROTATING GIANT · 1.8g', X, Y + R + 18, '#8B5CF6');
+  label(t('cv_p2'), X, Y + R + 18, '#8B5CF6');
 }
 
 function drawPlanet3() {
   const b = PHYS.BODIES[2], X = wx(b.x), Y = wy(b.y), R = b.r * G.cam.s;
-  // capture field (atmosphere) — active on approach
   if (G.hop <= 1) {
     const A = (b.r + PHYS.ATM.depth) * G.cam.s;
     const g = ctx.createRadialGradient(X, Y, R, X, Y, A);
@@ -1219,54 +1537,49 @@ function drawPlanet3() {
   for (const c of CRATERS) { ctx.beginPath(); ctx.arc(X + Math.cos(c.a) * c.d * R, Y + Math.sin(c.a) * c.d * R, c.r * R, 0, Math.PI * 2); ctx.fill(); }
   ctx.strokeStyle = '#8A93AD'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(X, Y, R, 0, Math.PI * 2); ctx.stroke();
   hazardRing(b, PHYS.ARC3, G.hop === 1);
-  // pad
   const pa = PHYS.ARC3.c; ctx.fillStyle = '#10B981';
   ctx.save(); ctx.translate(X + Math.cos(pa) * R, Y + Math.sin(pa) * R); ctx.rotate(pa + Math.PI / 2); ctx.fillRect(-9, -2, 18, 4); ctx.restore();
-  label('P3 · LOW-G MOON · 0.6g', X, Y + R + 18, '#8A93AD');
+  label(t('cv_p3'), X, Y + R + 18, '#8A93AD');
 }
 
-function drawStation(t) {
+function drawStation(time) {
   const S = PHYS.STATION, RG = PHYS.RING, X = wx(S.x), Y = wy(S.y), sc = G.cam.s, RR = RG.r * sc;
-  const ph = PHYS.gatePhase(t), open = ph >= PHYS.GATE_PERIOD / 2, retract = !open && ph >= 2.0;
-  // shield ring
+  const ph = PHYS.gatePhase(time), open = ph >= PHYS.GATE_PERIOD / 2, retract = !open && ph >= 2.0;
   ctx.strokeStyle = 'rgba(239,68,68,0.8)'; ctx.lineWidth = Math.max(2, 4 * sc);
   ctx.beginPath(); ctx.arc(X, Y, RR, RG.gapC + RG.gapHw, RG.gapC - RG.gapHw + Math.PI * 2); ctx.stroke();
   ctx.strokeStyle = 'rgba(239,68,68,0.18)'; ctx.lineWidth = Math.max(6, 12 * sc);
   ctx.beginPath(); ctx.arc(X, Y, RR, RG.gapC + RG.gapHw, RG.gapC - RG.gapHw + Math.PI * 2); ctx.stroke();
-  // gate laser
   if (!open) {
-    const flick = retract ? 0.35 + 0.65 * Math.abs(Math.sin(t * 30)) : 0.85 + 0.15 * Math.sin(t * 50);
+    const flick = retract ? 0.35 + 0.65 * Math.abs(Math.sin(time * 30)) : 0.85 + 0.15 * Math.sin(time * 50);
     ctx.strokeStyle = `rgba(255,80,80,${flick})`; ctx.lineWidth = Math.max(2, (retract ? 3 * (1 - (ph - 2) / 1.5) + 1 : 4) * sc * 1.4);
     ctx.beginPath(); ctx.arc(X, Y, RR, RG.gapC - RG.gapHw, RG.gapC + RG.gapHw); ctx.stroke();
   } else {
     ctx.setLineDash([3, 5]); ctx.strokeStyle = 'rgba(16,185,129,0.8)'; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.arc(X, Y, RR, RG.gapC - RG.gapHw, RG.gapC + RG.gapHw); ctx.stroke(); ctx.setLineDash([]);
   }
-  // pylons
   for (const e of [RG.gapC - RG.gapHw, RG.gapC + RG.gapHw]) {
     ctx.fillStyle = open ? '#10B981' : retract ? '#F5B700' : '#EF4444';
     const px = X + Math.cos(e) * RR, py = Y + Math.sin(e) * RR; ctx.save(); ctx.translate(px, py); ctx.rotate(e); ctx.fillRect(-7, -4, 14, 8); ctx.restore();
   }
-  // station body
   const r = S.r * sc;
-  ctx.save(); ctx.translate(X, Y); ctx.rotate(t * 0.3);
+  ctx.save(); ctx.translate(X, Y); ctx.rotate(time * 0.3);
   ctx.strokeStyle = '#F5B700'; ctx.lineWidth = 2; ctx.fillStyle = '#111625';
   ctx.beginPath(); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } ctx.closePath(); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#F5B700'; ctx.fillRect(-r * 1.9, -r * 0.18, r * 0.8, r * 0.36); ctx.fillRect(r * 1.1, -r * 0.18, r * 0.8, r * 0.36);
   ctx.fillStyle = '#10B981'; ctx.fillRect(-r * 0.3, -r * 0.3, r * 0.6, r * 0.6);
   ctx.restore();
-  label('FINAL ORBITAL STATION', X, Y - RR - 16, '#F5B700');
+  label(t('cv_station'), X, Y - RR - 16, '#F5B700');
   if (G.hop === 2) {
     const gx = X + Math.cos(RG.gapC) * (RR + 26), gy = Y + Math.sin(RG.gapC) * (RR + 26);
-    label(open ? 'GATE OPEN' : retract ? 'RETRACTING' : 'LASER ACTIVE', gx, gy, open ? '#10B981' : retract ? '#F5B700' : '#EF4444', 'right');
+    label(open ? t('cv_open') : retract ? t('cv_retract') : t('cv_active'), gx, gy, open ? '#10B981' : retract ? '#F5B700' : '#EF4444', 'right');
   }
 }
 
-function drawAsteroid(t) {
-  const A = PHYS.ASTEROID, p = PHYS.asteroidPos(t), sc = G.cam.s;
+function drawAsteroid(time) {
+  const A = PHYS.ASTEROID, p = PHYS.asteroidPos(time), sc = G.cam.s;
   ctx.setLineDash([2, 6]); ctx.strokeStyle = 'rgba(138,147,173,0.25)'; ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(wx(A.ax), wy(A.ay)); ctx.lineTo(wx(A.bx), wy(A.by)); ctx.stroke(); ctx.setLineDash([]);
-  ctx.save(); ctx.translate(wx(p.x), wy(p.y)); ctx.rotate(t * 0.9);
+  ctx.save(); ctx.translate(wx(p.x), wy(p.y)); ctx.rotate(time * 0.9);
   ctx.fillStyle = '#3A3F52'; ctx.strokeStyle = '#8A93AD'; ctx.lineWidth = 1.5;
   ctx.beginPath(); const pts = [1, .8, .95, .7, 1, .85, .9, .75];
   pts.forEach((k, i) => { const a = i / pts.length * Math.PI * 2; ctx.lineTo(Math.cos(a) * A.r * k * sc, Math.sin(a) * A.r * k * sc); });
@@ -1296,15 +1609,14 @@ function probePose() {
   return { x: b.x + Math.cos(ang) * (b.r + 3), y: b.y + Math.sin(ang) * (b.r + 3), a: ang, fly: false, ground: true };
 }
 
-function drawProbe(t) {
+function drawProbe(time) {
   const P = probePose(); if (!P) return;
   const X = wx(P.x), Y = wy(P.y), z = 7;
   if (P.ground && G.state === 'aim') {
-    // launcher cradle
     ctx.save(); ctx.translate(X, Y); ctx.rotate(P.a + Math.PI / 2);
     ctx.strokeStyle = '#F5B700'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-11, 4); ctx.lineTo(-6, -3); ctx.moveTo(11, 4); ctx.lineTo(6, -3); ctx.stroke();
     ctx.restore();
-    ctx.strokeStyle = 'rgba(245,183,0,0.4)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(X, Y, 14 + 3 * Math.sin(t * 4), 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(245,183,0,0.4)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(X, Y, 14 + 3 * Math.sin(time * 4), 0, Math.PI * 2); ctx.stroke();
   }
   ctx.save(); ctx.translate(X, Y); ctx.rotate(P.a);
   if (P.fly) {
@@ -1314,23 +1626,22 @@ function drawProbe(t) {
   ctx.fillStyle = '#F5B700'; ctx.strokeStyle = '#07090F'; ctx.lineWidth = 1.5;
   ctx.beginPath(); ctx.moveTo(z + 2, 0); ctx.lineTo(0, -z * 0.7); ctx.lineTo(-z, 0); ctx.lineTo(0, z * 0.7); ctx.closePath(); ctx.fill(); ctx.stroke();
   ctx.restore();
+  // pilot tag on launcher / probe
+  if (!G.aim) label(t('cv_pilot'), X + 18, Y + (P.fly ? -16 : 18), '#F5B700', 'left');
 }
 
 function drawAim() {
   const a = G.aim; if (!a || G.state !== 'aim') return;
   const P = probePose(); if (!P) return;
   const X = wx(P.x), Y = wy(P.y), ar = a.angle * Math.PI / 180, dx = Math.cos(ar), dy = -Math.sin(ar);
-  // drag guide (screen)
   ctx.setLineDash([3, 4]); ctx.strokeStyle = 'rgba(138,147,173,0.6)'; ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(a.cx, a.cy); ctx.stroke(); ctx.setLineDash([]);
   ctx.strokeStyle = 'rgba(138,147,173,0.8)'; ctx.strokeRect(a.sx - 5, a.sy - 5, 10, 10);
-  // launch vector
-  const L = 26 + a.power * 90;
+  const Lh = 26 + a.power * 90;
   const col = a.power > 0.9 ? '#EF4444' : '#F5B700';
-  ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(X + dx * L, Y + dy * L); ctx.stroke();
-  ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(X + dx * (L + 10), Y + dy * (L + 10));
-  ctx.lineTo(X + dx * L - dy * 6, Y + dy * L + dx * 6); ctx.lineTo(X + dx * L + dy * 6, Y + dy * L - dx * 6); ctx.closePath(); ctx.fill();
-  // angle reference
+  ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(X + dx * Lh, Y + dy * Lh); ctx.stroke();
+  ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(X + dx * (Lh + 10), Y + dy * (Lh + 10));
+  ctx.lineTo(X + dx * Lh - dy * 6, Y + dy * Lh + dx * 6); ctx.lineTo(X + dx * Lh + dy * 6, Y + dy * Lh - dx * 6); ctx.closePath(); ctx.fill();
   ctx.strokeStyle = 'rgba(245,183,0,0.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(X + 44, Y); ctx.stroke();
   ctx.beginPath(); ctx.arc(X, Y, 30, -ar, 0, ar < 0); ctx.stroke();
   // 5-dot short trajectory preview: launch-body gravity only (no wind / target gravity)
@@ -1340,8 +1651,7 @@ function drawAim() {
     for (let k = 0; k < 7; k++) { const ddx = b.x - px, ddy = b.y - py, r2 = ddx * ddx + ddy * ddy, r = Math.sqrt(r2), g = b.gm / r2; vx += g * ddx / r * h; vy += g * ddy / r * h; px += vx * h; py += vy * h; }
     ctx.fillStyle = `rgba(245,183,0,${1 - i * 0.15})`; const zz = 5 - i * 0.5; ctx.fillRect(wx(px) - zz / 2, wy(py) - zz / 2, zz, zz);
   }
-  // telemetry tag
-  const tx = X + dx * (L + 26), ty = Y + dy * (L + 26);
+  const tx = X + dx * (Lh + 26), ty = Y + dy * (Lh + 26);
   label(`${a.angle}° | ${Math.round(a.power * 100)}%`, tx, ty, col);
 }
 
@@ -1359,28 +1669,33 @@ function drawOffscreen() {
    ===================================================================== */
 function finishMission() {
   SFX.humStop();
-  const res = { team: G.team, stage: G.furthest, docked: G.furthest >= 4, attempts: Math.max(1, G.furthest >= 4 ? G.attemptsUsed + 1 : G.attemptsUsed), timeMs: (G.endMs || performance.now()) - G.startMs, at: Date.now() };
-  res.attempts = Math.min(res.attempts, MAX_ATTEMPTS);
+  const docked = G.furthest >= 4;
+  const res = { team: G.team, stage: G.furthest, docked, attempts: Math.min(MAX_ATTEMPTS, Math.max(1, G.attemptsUsed + (docked ? 1 : 0))),
+                maxAttempts: MAX_ATTEMPTS, timeMs: (G.endMs || performance.now()) - G.startMs, at: Date.now() };
   localStorage.setItem(storageKey(), JSON.stringify(res));
   showResult(res);
 }
 
-function showResult(res) {
+let lastRes = null, revealed = false;
+function showResult(res, keepReveal) {
+  lastRes = res; if (!keepReveal) revealed = false;
   show('screen-result');
   const T = TEAMS[res.team];
   document.documentElement.style.setProperty('--team', T.color);
-  $('res-team').textContent = T.full;
-  $('res-stage-k').textContent = res.docked ? 'STAGE CLEARED' : 'FURTHEST STAGE';
-  $('res-stage').innerHTML = res.docked ? 'PLANET 3 → STATION DOCKED ✅' : `STOPPED AT: ${STAGE_NAMES[res.stage]} ❌`;
+  $('res-team').textContent = tFull(res.team);
+  $('res-crew').innerHTML = `<span>${t('pilot_tag')}</span><span>${t('member_tag', { m: tMember(res.team) })}</span>`;
+  $('res-stage-k').textContent = res.docked ? t('stage_cleared') : t('furthest');
+  $('res-stage').textContent = res.docked ? t('docked') : t('stopped', { s: t('s' + res.stage) });
   $('res-stage').style.color = res.docked ? 'var(--green)' : 'var(--text)';
-  $('res-track').innerHTML = [1, 2, 3, 4].map(i => `<div class="${i < res.stage || (res.docked && i <= 4) ? 'on' : i === res.stage ? 'stop' : ''}">${['', 'P1', 'P2', 'P3', 'STN'][i]}</div>`).join('');
-  $('res-att').textContent = `${res.attempts} / ${MAX_ATTEMPTS}`;
+  $('res-track').innerHTML = [1, 2, 3, 4].map(i => `<div class="${i < res.stage || res.docked ? 'on' : i === res.stage ? 'stop' : ''}">${t('t' + i)}</div>`).join('');
+  $('res-att').textContent = `${res.attempts} / ${res.maxAttempts || MAX_ATTEMPTS}`;
   $('res-time').textContent = fmtTime(res.timeMs);
-  $('reveal-out').classList.add('hidden'); $('reveal-btn').classList.remove('hidden');
-  $('reveal-v').textContent = T.cond; $('reveal-p').textContent = T.condDesc;
+  $('reveal-out').classList.toggle('hidden', !revealed); $('reveal-btn').classList.toggle('hidden', revealed);
+  $('reveal-v').textContent = L(T.cond); $('reveal-p').textContent = L(T.desc);
+  $('reveal-role').textContent = t('pilot_tag') + ' · ' + t('role_tag', { role: t(T.role), m: tMember(res.team) });
   setupHoldReveal();
   $('btn-reset').onclick = () => {
-    if (confirm('Reset this device and clear the saved result for ' + T.full + '?')) { localStorage.removeItem('gsof_result_team' + res.team); location.reload(); }
+    if (confirm(t('confirm_dev', { team: tFull(res.team) }))) { localStorage.removeItem('gsof_result_team' + res.team); location.reload(); }
   };
 }
 
@@ -1389,7 +1704,7 @@ function setupHoldReveal() {
   const HOLD = 2000;
   const tick = () => {
     const k = clamp((performance.now() - start) / HOLD, 0, 1); fill.style.width = (k * 100) + '%';
-    if (k >= 1) { SFX.init(); SFX.victory(); btn.classList.add('hidden'); $('reveal-out').classList.remove('hidden'); return; }
+    if (k >= 1) { SFX.init(); SFX.victory(); revealed = true; btn.classList.add('hidden'); $('reveal-out').classList.remove('hidden'); return; }
     raf = requestAnimationFrame(tick);
   };
   const down = e => { e.preventDefault(); SFX.init(); start = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); };
@@ -1405,61 +1720,65 @@ const BOARD = { stages: { 1: 0, 2: 0, 3: 0, 4: 0 }, revealed: false };
 function initBoard() {
   show('screen-board');
   try { const s = JSON.parse(localStorage.getItem('gsof_board') || 'null'); if (s) Object.assign(BOARD, s); } catch (e) {}
+  $('board-reveal').onclick = () => { SFX.init(); BOARD.revealed = !BOARD.revealed; if (BOARD.revealed) SFX.victory(); else SFX.click(); saveBoard(); renderBoard(); };
+  $('board-reset').onclick = () => { if (confirm(t('confirm_board'))) { BOARD.stages = { 1: 0, 2: 0, 3: 0, 4: 0 }; BOARD.revealed = false; saveBoard(); renderBoard(); } };
+  buildBoardGrid(); buildChart(); renderBoard();
+}
+function buildBoardGrid() {
   const grid = $('board-grid'); grid.innerHTML = '';
   for (let n = 1; n <= 4; n++) {
     const T = TEAMS[n];
     const el = document.createElement('div'); el.className = 'flip'; el.id = 'flip-' + n; el.style.setProperty('--team', T.color);
     el.innerHTML = `<div class="flip-in">
       <div class="face front"><div class="stripe"></div>
-        <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">TEAM ${n}</span><span class="mono" style="font-size:10px;color:var(--muted)">CONDITION: ███████</span></div>
-        <div class="tn">${T.name} SQUAD</div>
-        <div class="mono" style="font-size:10px;letter-spacing:.14em;color:var(--muted)">FURTHEST STAGE REACHED</div>
-        <div class="stage-btns">${[1, 2, 3, 4].map(s => `<button data-s="${s}">${s === 4 ? 'STATION GOAL' : 'PLANET ' + s}</button>`).join('')}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span class="tag">${t('team_n', { n })}</span><span class="mono" style="font-size:10px;color:var(--muted)">${t('cond_hidden')}</span></div>
+        <div class="tn">${t('squad', { name: tName(n) })}</div>
+        <div class="crew"><span class="pilot">${t('pilot_tag')}</span><span class="mem">${t('member_tag', { m: tMember(n) })}</span></div>
+        <div class="mono" style="font-size:10px;letter-spacing:.14em;color:var(--muted)">${t('furthest_reached')}</div>
+        <div class="stage-btns">${[1, 2, 3, 4].map(s => `<button data-s="${s}">${s === 4 ? t('station_goal') : t('s' + s)}</button>`).join('')}</div>
       </div>
       <div class="face back"><div class="stripe"></div>
-        <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag" style="border-color:${T.color};color:${T.color}">TEAM ${n} · ${T.name}</span><span class="mono" style="font-size:10px;color:var(--muted)">DECLASSIFIED</span></div>
-        <div class="cond">${T.cond}</div>
-        <div class="desc">${T.condDesc}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span class="tag" style="border-color:${T.color};color:${T.color}">${t('team_n', { n })} · ${tName(n)}</span><span class="mono" style="font-size:10px;color:var(--muted)">${t('declass')}</span></div>
+        <div class="cond">${L(T.cond)}</div>
+        <div class="crew"><span class="pilot">${t('pilot_tag')}</span><span class="mem">${t('role_tag', { role: t(T.role), m: tMember(n) })}</span></div>
+        <div class="desc">${L(T.desc)}</div>
         <div class="res" id="back-res-${n}"></div>
       </div></div>`;
     el.querySelectorAll('.stage-btns button').forEach(b => b.onclick = () => { SFX.init(); SFX.click(); BOARD.stages[n] = +b.dataset.s; saveBoard(); renderBoard(); });
-    el.querySelector('.back').onclick = () => { if (BOARD.revealed) { el.classList.toggle('flipped'); } };
+    el.querySelector('.back').onclick = () => { if (BOARD.revealed) el.classList.toggle('flipped'); };
     grid.appendChild(el);
   }
-  $('board-reveal').onclick = () => { SFX.init(); BOARD.revealed = !BOARD.revealed; if (BOARD.revealed) SFX.victory(); else SFX.click(); saveBoard(); renderBoard(); };
-  $('board-reset').onclick = () => { if (confirm('Reset all leaderboard entries?')) { BOARD.stages = { 1: 0, 2: 0, 3: 0, 4: 0 }; BOARD.revealed = false; saveBoard(); renderBoard(); } };
-  buildChart(); renderBoard();
 }
 function saveBoard() { localStorage.setItem('gsof_board', JSON.stringify(BOARD)); }
 function buildChart() {
   const area = $('chart-area');
-  area.innerHTML = `<div class="chart-y">${['PLANET 1', 'PLANET 2', 'PLANET 3', 'STATION'].map((s, i) => `<span style="bottom:${(i + 1) * 25}%">${s}</span>`).join('')}</div>
+  area.innerHTML = `<div class="chart-y">${[1, 2, 3, 4].map(i => `<span style="bottom:${i * 25}%">${t('s' + i)}</span>`).join('')}</div>
     <div class="chart-plot" id="chart-plot">${[1, 2, 3, 4].map(i => `<div class="gl" style="bottom:${i * 25}%"></div>`).join('')}
-    ${[1, 2, 3, 4].map(n => `<div class="bar" id="bar-${n}" style="--team:${TEAMS[n].color}"><span class="val" id="bar-v-${n}"></span><span class="cond-lbl">${TEAMS[n].cond.toUpperCase()}</span><span class="lbl">T${n} ${TEAMS[n].name}</span></div>`).join('')}</div>`;
+    ${[1, 2, 3, 4].map(n => `<div class="bar" id="bar-${n}" style="--team:${TEAMS[n].color}"><span class="val" id="bar-v-${n}"></span><span class="cond-lbl">${L(TEAMS[n].cond)}<br>${tMember(n)}</span><span class="lbl">${t('bar_lbl', { n, name: tName(n) })}</span></div>`).join('')}</div>`;
 }
 function renderBoard() {
   for (let n = 1; n <= 4; n++) {
     const s = BOARD.stages[n];
     document.querySelectorAll(`#flip-${n} .stage-btns button`).forEach(b => b.classList.toggle('sel', +b.dataset.s === s));
-    requestAnimationFrame(() => { $('bar-' + n).style.height = (s / 4 * 100) + '%'; });
-    $('bar-v-' + n).textContent = s ? (s === 4 ? 'STATION ✓' : 'PLANET ' + s) : '—';
+    const bar = $('bar-' + n); requestAnimationFrame(() => { bar.style.height = (s / 4 * 100) + '%'; });
+    $('bar-v-' + n).textContent = s ? (s === 4 ? t('bar_station') : t('s' + s)) : '—';
     $('flip-' + n).classList.toggle('flipped', BOARD.revealed);
-    $('back-res-' + n).textContent = 'RESULT: ' + (s ? (s === 4 ? 'STATION DOCKED ✅' : 'STOPPED AT PLANET ' + s + ' ❌') : 'NOT ENTERED');
+    $('back-res-' + n).textContent = t('result', { r: s ? (s === 4 ? t('r_docked') : t('r_stopped', { n: s })) : t('r_none') });
   }
-  $('chart-plot').parentElement.parentElement.classList.toggle('revealed', BOARD.revealed);
-  $('board-reveal').textContent = BOARD.revealed ? 'HIDE CONDITIONS' : 'REVEAL EXPERIMENT ▸';
+  $('chart').classList.toggle('revealed', BOARD.revealed);
+  $('board-reveal').textContent = BOARD.revealed ? t('hide') : t('reveal');
   const ins = $('insight');
   ins.classList.toggle('hidden', !BOARD.revealed);
   if (BOARD.revealed) {
     const st = BOARD.stages, ranked = [1, 2, 3, 4].filter(n => st[n]).sort((a, b) => st[b] - st[a]);
-    const top = ranked.length ? ranked.filter(n => st[n] === st[ranked[0]]).map(n => TEAMS[n].name).join(' & ') : null;
+    const top = ranked.length ? ranked.filter(n => st[n] === st[ranked[0]]).map(n => t('ins_sq', { name: tName(n) })).join(t('ins_join')) : null;
     let cmp = '';
-    if (st[1] && st[4]) cmp += st[1] > st[4] ? ` Alpha and Delta received <b>identical</b> feedback — but Alpha, who applied it, went further than Delta, who ignored it.` : st[1] === st[4] ? ` Alpha (applied) and Delta (ignored) reached the same stage — discuss what else made the difference.` : ` Delta out-flew Alpha this time — discuss how luck, intuition and team dynamics interact with feedback.`;
-    if (st[1] && st[3]) cmp += st[1] > st[3] ? ` Constructive feedback beat destructive criticism (Alpha vs. Gamma).` : '';
-    if (st[1] && st[2]) cmp += st[1] > st[2] ? ` Specific feedback outperformed silence (Alpha vs. Beta).` : '';
-    ins.innerHTML = `<h3>EXPERIMENT DEBRIEF</h3>
-      ${top ? `<p><b class="gold">Furthest flight:</b> ${top} SQUAD.${cmp}</p>` : '<p>Enter each squad\'s furthest stage to compare.</p>'}
-      <p style="margin-top:10px;color:#C9CFDF">Performance depends on <b>both</b> the quality of feedback <i>and</i> whether it is actively heard and applied. Accurate, specific, behavior-focused feedback (Situation–Behavior–Impact) gives a clear next step. Silence forces slow trial-and-error. Destructive, person-focused criticism adds pressure without direction. And even perfect feedback is worthless when it is ignored.</p>`;
+    if (st[1] && st[4]) cmp += st[1] > st[4] ? t('ins_14g') : st[1] === st[4] ? t('ins_14e') : t('ins_14l');
+    if (st[1] && st[3] && st[1] > st[3]) cmp += t('ins_13');
+    if (st[1] && st[2] && st[1] > st[2]) cmp += t('ins_12');
+    ins.innerHTML = `<h3>${t('ins_h')}</h3>
+      <p>${top ? t('ins_top', { names: top }) + cmp : t('ins_none')}</p>
+      <p style="margin-top:10px;color:#C9CFDF">${t('ins_p')}</p>`;
   }
 }
 
@@ -1467,14 +1786,15 @@ function renderBoard() {
    BOOT / URL ROUTING
    ===================================================================== */
 (function boot() {
+  applyStatic();
   const q = new URLSearchParams(location.search);
-  if (q.get('mode') === 'board') { initBoard(); return; }
-  const t = parseInt(q.get('team'), 10);
-  if (TEAMS[t]) initTeam(t); else initSelector();
   $('btn-mute').textContent = SFX.muted ? '🔇' : '🔊';
   $('btn-mute').onclick = () => { SFX.init(); SFX.setMuted(!SFX.muted); $('btn-mute').textContent = SFX.muted ? '🔇' : '🔊'; };
   $('btn-directive').onclick = () => openDirective(true);
   document.addEventListener('visibilitychange', () => { if (document.hidden) SFX.humStop(); });
+  if (q.get('mode') === 'board') { initBoard(); return; }
+  const n = parseInt(q.get('team'), 10);
+  if (TEAMS[n]) initTeam(n); else initSelector();
 })();
 </script>
 </body>
