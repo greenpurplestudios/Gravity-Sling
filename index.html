@@ -112,12 +112,6 @@ h1{font-weight:900;letter-spacing:.04em;line-height:1.08}
 
 /* ===== MODALS / OVERLAYS ===== */
 .overlay{position:absolute;inset:0;background:rgba(4,6,11,.82);display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom));z-index:20;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
-.classified{width:100%;max-width:480px;background:#0D0A06;border:2px solid var(--gold);padding:0;box-shadow:0 0 0 6px rgba(245,183,0,.08);max-height:100%;overflow-y:auto}
-.classified .hdr{background:repeating-linear-gradient(-45deg,var(--gold) 0 14px,#0D0A06 14px 28px);height:16px}
-.classified .body{padding:20px;display:flex;flex-direction:column;gap:14px}
-.classified .stamp{border:2px solid var(--red);color:var(--red);font-weight:900;letter-spacing:.2em;padding:4px 10px;font-size:13px;transform:rotate(-3deg)}
-.classified p{font-size:16px;line-height:1.6}
-.classified .warn{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.1em}
 
 .tx{width:100%;max-width:560px;background:var(--panel);border:1px solid var(--line2);display:flex;flex-direction:column;max-height:100%;overflow:hidden}
 .tx-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:#0B0F1A;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--muted)}
@@ -147,6 +141,29 @@ html[lang="ar"] .tx-sbi b{font-size:11px}
 .tx-msg .cursor{display:inline-block;width:8px;height:1em;background:var(--txc,var(--gold));vertical-align:-2px;animation:blink .7s steps(2) infinite;margin-inline-start:2px}
 .tx-foot{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border-top:1px solid var(--line);background:#0B0F1A}
 .tx-foot .pips i{width:14px;height:10px}
+
+/* ===== TEAM 4 JAMMING LAYER (pop-up ads / static) ===== */
+.tx-mid{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.tx-mid .tx-body{flex:1 1 auto}
+.tx-head .lang-btn{min-height:30px;padding:0 6px;font-size:10px;gap:3px}
+.tx-head .lang-btn b.on{padding:1px 4px}
+.tx-jam{position:absolute;inset:0;overflow:hidden;z-index:5;touch-action:none;background:rgba(7,9,15,.35)}
+.tx-jam canvas.static{position:absolute;inset:0;width:100%;height:100%;opacity:.8;image-rendering:pixelated}
+.jam-bar{position:absolute;left:-10%;right:-10%;height:22px;font-family:var(--mono);font-size:12px;font-weight:700;line-height:22px;white-space:nowrap;overflow:hidden;color:#07090F;background:#F5B700;animation:jamSlide 1.1s steps(6) infinite,jamFlick .23s steps(2) infinite;direction:ltr}
+.jam-bar.b2{background:#EF4444;color:#fff;animation-duration:.8s,.17s}
+.jam-bar.b3{background:#10B981;animation-direction:reverse,normal}
+@keyframes jamSlide{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+@keyframes jamFlick{50%{opacity:.55;filter:invert(1)}}
+.ad{position:absolute;border:2px solid #fff;background:#111625;box-shadow:6px 6px 0 rgba(0,0,0,.6);display:flex;flex-direction:column;min-width:170px;animation:adPop .18s steps(3)}
+@keyframes adPop{from{transform:scale(.6)}to{transform:scale(1)}}
+.ad .ad-h{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:2px 3px 2px 6px;font-family:var(--mono);font-size:9px;font-weight:700;color:#07090F;background:var(--adc)}
+.ad .ad-x{width:13px;height:13px;min-height:0;padding:0;font-size:8px;line-height:11px;border:1px solid #07090F;background:#fff;color:#07090F;letter-spacing:0;flex:none}
+.ad .ad-b{padding:10px 10px 8px;font-weight:900;font-size:15px;line-height:1.25;text-align:center;color:var(--adc);animation:jamFlick .4s steps(2) infinite}
+.ad .ad-s{font-family:var(--mono);font-size:9.5px;color:var(--muted);text-align:center;padding:0 8px 6px}
+.ad .ad-c{margin:0 10px 10px;padding:7px;font-size:12px;background:var(--adc);color:#07090F;border:0}
+.ad .ad-p{height:6px;margin:0 10px 10px;border:1px solid var(--adc)}
+.ad .ad-p i{display:block;height:100%;width:3%;background:var(--adc);animation:adProg 6s linear infinite}
+@keyframes adProg{0%{width:1%}90%{width:4%}100%{width:2%}}
 
 /* ===== RESULT ===== */
 #screen-result{align-items:center;justify-content:flex-start;background:var(--bg)}
@@ -268,7 +285,6 @@ html[lang="ar"] .tx-sbi b{font-size:11px}
     <div class="hud-box"><div class="k" data-i18n="attempt"></div><div class="v" id="hud-attempt" dir="ltr">1/5</div><div class="pips" id="hud-pips"></div></div>
     <div class="hud-box"><div class="k" data-i18n="mission_t"></div><div class="v" id="hud-time" dir="ltr">00:00</div></div>
     <div class="hud-spacer"></div>
-    <button class="icon-btn hidden" id="btn-directive" title="Classified directive">🔒</button>
     <button class="lang-btn"></button>
     <button class="icon-btn" id="btn-mute" title="Mute">🔊</button>
   </div>
@@ -285,16 +301,16 @@ html[lang="ar"] .tx-sbi b{font-size:11px}
   <!-- Transmission overlay -->
   <div class="overlay hidden" id="ov-tx">
     <div class="tx" id="tx">
-      <div class="tx-head"><span id="tx-ch"></span><span class="live" data-i18n="live"></span></div>
+      <div class="tx-head"><span id="tx-ch"></span><span style="display:flex;gap:8px;align-items:center"><span class="live" data-i18n="live"></span><button class="lang-btn"></button></span></div>
       <div class="tx-accent"></div>
-      <div class="tx-body">
+      <div class="tx-mid"><div class="tx-body">
         <div class="tx-log" id="tx-log"></div>
         <div class="tx-who"><div id="tx-avatar"></div><div><div class="name" id="tx-name"></div><div class="role" id="tx-role"></div></div></div>
         <div class="tx-sys hidden" id="tx-sys"></div>
         <div class="tx-tel" id="tx-tel"></div>
         <div class="tx-sbi hidden" id="tx-sbi"></div>
         <div class="tx-msg" id="tx-msg"></div>
-      </div>
+      </div><div class="tx-jam hidden" id="tx-jam"></div></div>
       <div class="tx-foot">
         <div><div class="mono" style="font-size:9px;letter-spacing:.14em;color:var(--muted)" data-i18n="att_rem"></div><div class="pips" id="tx-pips" style="margin-top:4px"></div></div>
         <button class="btn btn-gold" id="tx-btn"></button>
@@ -484,37 +500,46 @@ PHYS.simulate = (hop, angleDeg, power, t0 = 0, originAng) => {
 let LANG = localStorage.getItem('gsof_lang') === 'ar' ? 'ar' : 'en';
 const STR = {
 en: {
+  role_nour: 'FLIGHT ADVISOR',
+  role_omar: 'MISSION OBSERVER',
+  role_qais: 'FLIGHT ANALYST',
+  role_ahmed: 'TACTICAL ADVISOR',
+  o1: 'Dr. Omar: Wow, okay! Nice shot. Try again!',
+  o2: 'Dr. Omar: Oh, nice try! That happened. Go ahead and launch again.',
+  o3: 'Dr. Omar: Okay, cool! Keep going, try another one.',
+  o4: 'Dr. Omar: Wow, alright! One more shot left, try again.',
+  o5: 'Dr. Omar: Okay, nice! That\'s all 5 attempts.',
+  jam_x: 'LAUNCH NEXT ATTEMPT ▸',
   sel_tag: 'MISSION CONTROL · SQUAD SELECTOR / QR DEBUG', title1: 'GRAVITY SLINGSHOT', title2: 'ORBITAL FEEDBACK',
-  sel_sub: 'Each squad scans its own code (or taps its button). Pilot Hussein · 3 planets · 5 attempts · 1 orbital station.',
+  sel_sub: 'Each squad scans its own code (or taps its button). Dr. Hussein · 3 planets · 5 attempts · 1 orbital station.',
   team_n: 'TEAM {n}', squad: '{name} SQUAD', team_full: 'TEAM {n}: {name} SQUAD', enter_as: 'ENTER AS TEAM {n} ▸',
   big_screen: 'BIG SCREEN', board_link_title: 'PRESENTER LEADERBOARD / REVEAL MODE', open_board: 'OPEN LEADERBOARD ▸',
-  pilot_tag: 'PILOT: HUSSEIN', member_tag: 'MEMBER: {m}', role_tag: '{role}: {m}', hussein: 'HUSSEIN',
-  brief_tag: 'SQUAD ASSIGNMENT · TEAM {n}', brief_mission: 'MISSION: Pilot Hussein must deliver the probe from Planet 1 to the Final Orbital Station.',
+  pilot_tag: 'PILOT: DR. HUSSEIN', member_tag: '{m} — {role}', role_tag: '{m} — {role}',
+  brief_tag: 'SQUAD ASSIGNMENT · TEAM {n}', brief_mission: 'MISSION: Dr. Hussein must deliver the probe from Planet 1 to the Final Orbital Station.',
   p1_code: 'P1', p2_code: 'P2', p3_code: 'P3', stn_code: 'STN',
   p1_name: 'LAUNCH BASE', p2_name: 'ROTATING GIANT', p3_name: 'LOW-G MOON', stn_name: 'ORBITAL DOCK',
-  b1: '<b>Touch &amp; drag</b> anywhere on the screen to pull back the slingshot. Release to launch Hussein\'s probe.',
+  b1: '<b>Touch &amp; drag</b> anywhere on the screen to pull back the slingshot. Release to launch Dr. Hussein\'s probe.',
   b2: 'The readout shows your <b>launch angle</b> (0° = right, 90° = straight up) and <b>power</b> (0–100%).',
   b3: 'Land softly inside the <b class="green">green arc</b> on each planet. Red zones, high speed or drifting into deep space = failure.',
   b4: 'You have <b class="gold">5 attempts in total</b>. After a failure you relaunch from the last planet you reached.',
-  b5: 'Your squad member <b style="color:var(--team)">{m}</b> will radio Pilot Hussein after every failed attempt.',
+  b5: 'Your squad contact <b style="color:var(--team)">{m}</b> will radio Dr. Hussein after every failed attempt.',
   begin: 'BEGIN MISSION ▸',
-  attempt: 'ATTEMPT', mission_t: 'MISSION T', cockpit: 'COMMANDER IN COCKPIT: HUSSEIN', hop: 'HOP <b>{n}/3</b> · {name}',
+  attempt: 'ATTEMPT', mission_t: 'MISSION T', cockpit: 'COMMANDER IN COCKPIT: DR. HUSSEIN', hop: 'HOP <b>{n}/3</b> · {name}',
   hop0: 'PLANET 1 → PLANET 2', hop1: 'PLANET 2 → PLANET 3', hop2: 'PLANET 3 → STATION',
   angle: 'ANGLE', power: 'POWER', velocity: 'VELOCITY', target: 'TARGET', planet2: 'PLANET 2', marker_d: 'MARKER Δ', aligned: 'ALIGNED',
   gate: 'LASER GATE', g_open: 'OPEN', g_retract: 'RETRACT', g_closed: 'CLOSED', ms: 'm/s',
   st_aim: 'DRAG ANYWHERE TO AIM · RELEASE TO LAUNCH', st_wait: 'WAIT FOR THE LAUNCHER · DRAG TO AIM', st_aligned: 'LAUNCHER ALIGNED WITH PURPLE MARKER',
-  st_cancel: 'LAUNCH CANCELLED · PULL FURTHER TO LAUNCH', st_flight: 'HUSSEIN\'S PROBE IN FLIGHT',
-  ok1: 'HOP 1 CLEARED', ok1b: 'HUSSEIN\'S PROBE: TOUCHDOWN ON PLANET 2 · {v} M/S',
-  ok2: 'HOP 2 CLEARED', ok2b: 'HUSSEIN\'S PROBE: FAR-SIDE LANDING ON PLANET 3 · {v} M/S',
-  ok3: 'STATION DOCKED', ok3b: 'HUSSEIN\'S PROBE: MISSION ACCOMPLISHED',
-  probe_lost: 'PROBE LOST', log: 'HUSSEIN\'S PROBE: {x}',
+  st_cancel: 'LAUNCH CANCELLED · PULL FURTHER TO LAUNCH', st_flight: 'DR. HUSSEIN\'S PROBE IN FLIGHT',
+  ok1: 'HOP 1 CLEARED', ok1b: 'DR. HUSSEIN\'S PROBE: TOUCHDOWN ON PLANET 2 · {v} M/S',
+  ok2: 'HOP 2 CLEARED', ok2b: 'DR. HUSSEIN\'S PROBE: FAR-SIDE LANDING ON PLANET 3 · {v} M/S',
+  ok3: 'STATION DOCKED', ok3b: 'DR. HUSSEIN\'S PROBE: MISSION ACCOMPLISHED',
+  probe_lost: 'PROBE LOST', log: 'DR. HUSSEIN\'S PROBE: {x}',
   log_breach: 'Hull breach on Planet {n}', log_fell: 'Crashed back onto Planet {n}', log_space: 'Lost in deep space',
   log_laser: 'Vaporized by the laser gate', log_asteroid: 'Destroyed by the asteroid', log_shield: 'Hull breach on the station shield ring',
   tx_ch: 'INCOMING TRANSMISSION · {ch}', live: 'LIVE', tx_sys: 'ATTEMPT FAILED. LAUNCH AGAIN.',
   last_angle: 'LAST ANGLE', cause: 'CAUSE', pilot_error: 'PILOT ERROR',
   sbi_s: 'SITUATION', sbi_b: 'BEHAVIOR', sbi_i: 'IMPACT', sbi_n: 'NEXT STEP',
   att_rem: 'ATTEMPTS REMAINING', relaunch: 'RELAUNCH · ATTEMPT {n}/{max} ▸', view_result: 'VIEW MISSION RESULT ▸',
-  role_advisor: 'FLIGHT ADVISOR', role_timekeeper: 'TIMEKEEPER', role_critic: 'CRITIC',
   // causes
   c_drift: 'Solar Wind Drift', c_overshot: 'Overshot Left', c_leftarc: 'Landed Left of Arc', c_fast: 'Excess Impact Velocity', c_weak: 'Insufficient Power',
   c_offcourse: 'Off-Course Collision', c_near: 'Near-Side Impact', c_captured: 'Captured by P2 Gravity', c_missed: 'Missed Capture Field',
@@ -539,17 +564,17 @@ en: {
   sit0: 'Hop 1 · Planet 1 → Planet 2 · solar wind zone + 1.8x gravity target',
   sit1: 'Hop 2 · Planet 2 (rotating, 1.8x gravity) → Planet 3 far-side arc',
   sit2: 'Hop 3 · Planet 3 (0.6x gravity) → Station through the timed laser gate',
-  beh: 'Hussein launched at {x}° with {pp}% power.',
-  // constructive (Noor / Ahmed)
-  c0_drift: 'Good effort, Hussein! Telemetry analysis: your launch angle was too shallow and the invisible solar wind pushed you right into the red zone. Aim 12°–15° further LEFT to counter the wind, and keep power around 60%–68% for a soft touchdown on the green arc.',
+  beh: 'Dr. Hussein launched at {x}° with {pp}% power.',
+  // constructive (Dr. Nour / Dr. Ahmed)
+  c0_drift: 'Good effort, Dr. Hussein! Telemetry analysis: your launch angle was too shallow and the invisible solar wind pushed you right into the red zone. Aim 12°–15° further LEFT to counter the wind, and keep power around 60%–68% for a soft touchdown on the green arc.',
   c0_drift_a: 'Target angle {a} (you fired at {x}°), power {p}.',
-  c0_left: 'Nice adjustment, Hussein — but you over-corrected. At {x}° the probe crossed LEFT of the green arc. Bring your aim back to the RIGHT — {a} — and keep power around 60%–68% for a soft touchdown on the green arc.',
+  c0_left: 'Nice adjustment, Dr. Hussein — but you over-corrected. At {x}° the probe crossed LEFT of the green arc. Bring your aim back to the RIGHT — {a} — and keep power around 60%–68% for a soft touchdown on the green arc.',
   c0_left_a: 'Aim {a}, power {p}.',
-  c0_fast: 'Your line was spot on, Hussein! But {pp}% power brought the probe in at {v} m/s, above the {s} m/s safe limit, and the hull failed. Keep your angle at {a} and reduce power to 60%–68% for a soft touchdown.',
+  c0_fast: 'Your line was spot on, Dr. Hussein! But {pp}% power brought the probe in at {v} m/s, above the {s} m/s safe limit, and the hull failed. Keep your angle at {a} and reduce power to 60%–68% for a soft touchdown.',
   c0_fast_a: 'Same direction, less power: {p}.',
-  c0_weak: 'Good start, Hussein. {pp}% power did not give the probe enough energy to climb out of Planet 1\'s gravity well. Increase power to 60%–68% and aim {a} so you also counter the solar wind.',
+  c0_weak: 'Good start, Dr. Hussein. {pp}% power did not give the probe enough energy to climb out of Planet 1\'s gravity well. Increase power to 60%–68% and aim {a} so you also counter the solar wind.',
   c0_weak_a: 'More power: {p} at {a}.',
-  c1: 'Great work reaching Planet 2, Hussein! Notice how its rotation shifts your aim and its high gravity pulls hard. Wait until the launcher aligns with the purple guide marker, then fire at 75%–82% power wide of Planet 3 so its gravity curves you onto the far landing zone.',
+  c1: 'Great work reaching Planet 2, Dr. Hussein! Notice how its rotation shifts your aim and its high gravity pulls hard. Wait until the launcher aligns with the purple guide marker, then fire at 75%–82% power wide of Planet 3 so its gravity curves you onto the far landing zone.',
   c1_near: 'You aimed straight at Planet 3 ({x}°) and hit the near side. Fire slightly wider, above the planet: {a}.',
   c1_weak: '{pp}% wasn\'t enough to escape Planet 2\'s 1.8x gravity — use {p}.',
   c1_fast: 'The probe came in too fast. Use {p} at {a}.',
@@ -557,7 +582,7 @@ en: {
   c1_moff: ' The launcher was {m}° away from the purple marker when you fired — wait for alignment.',
   c1_mok: ' Your marker timing was good.',
   c1_boff: ' Fired {m}° off the purple marker.', c1_bok: ' Fired at the purple marker.',
-  c2: 'You\'re on the final moon, Hussein — almost there! Low gravity means small power goes far. Time your release just as the laser shield begins to retract (at the 2-second mark) with 45%–52% power.',
+  c2: 'You\'re on the final moon, Dr. Hussein — almost there! Low gravity means small power goes far. Time your release just as the laser shield begins to retract (at the 2-second mark) with 45%–52% power.',
   c2_laser: 'You released at gate {st} T+{tt}s, so the probe reached the gate while the laser was still active.',
   c2_ast: 'Releasing at gate {st} T+{tt}s put the probe in the asteroid\'s path. The CLOSED T+2.0s release keeps the lane clear.',
   c2_shield: 'At {x}° the probe hit the shield ring outside the gate opening. Aim {a}.',
@@ -565,20 +590,14 @@ en: {
   c2_wide: 'At {x}° / {pp}% the probe missed the gate line. Aim {a} with {p}.',
   c2_tail: ' Release on gate CLOSED T+2.0s, angle {a}, power {p}.',
   c2_beh: ' Released at gate {st} T+{tt}s.',
-  // Omar (no feedback)
-  omar: 'OMAR [TIMEKEEPER]: Attempt {n} of {max} logged for Pilot Hussein. Clock is running: {time}.',
-  omar_last: 'OMAR [TIMEKEEPER]: Attempt {n} of {max} logged for Pilot Hussein. Clock stopped at {time}.',
-  // Qais (destructive)
+  // Dr. Omar (no feedback)
+  // Dr. Qais (destructive)
   w_space: 'straight into deep space', w_planet: 'nose-first into a planet', w_gate: 'right into the laser gate', w_asteroid: 'head-on into an asteroid',
-  q1: 'QAIS: Seriously? You just sent Hussein {where}. Did anyone on this squad even look at the screen?',
-  q2: 'QAIS: Again?! Hussein deserves a better squad than this. That was just careless.',
-  q3: 'QAIS: Three failures. Honestly, a random button-press would fly better than you lot. Embarrassing.',
-  q4: 'QAIS: I\'ve stopped expecting anything from this squad. Hussein is wasting time with you.',
-  q5: 'QAIS: Five attempts, five disasters. The worst flying I have ever seen. Mission over — and it\'s entirely your fault.',
-  // directive
-  cl_stamp: 'CLASSIFIED', cl_eyes: 'EYES ONLY · TEAM 4: DELTA SQUAD',
-  cl_body: '<b class="gold">SECRET DIRECTIVE:</b> Your advisor <b>AHMED</b> will give you accurate technical advice after each attempt. Your secret role in this experiment is to <b class="red">IGNORE the advice completely</b> and rely only on your own guesses.',
-  cl_warn: '⚠ DO NOT REVEAL THIS CARD TO OTHER TEAMS!', cl_accept: 'I UNDERSTAND — ACCEPT DIRECTIVE', cl_close: 'CLOSE BRIEFING',
+  q1: 'Dr. Qais: Seriously? You just sent Dr. Hussein {where}. Did anyone on this squad even look at the screen?',
+  q2: 'Dr. Qais: Again?! Dr. Hussein deserves a better squad than this. That was just careless.',
+  q3: 'Dr. Qais: Three failures. Honestly, a random button-press would fly better than you lot. Embarrassing.',
+  q4: 'Dr. Qais: I\'ve stopped expecting anything from this squad. Dr. Hussein is wasting time with you.',
+  q5: 'Dr. Qais: Five attempts, five disasters. The worst flying I have ever seen. Mission over — and it\'s entirely your fault.',
   // result
   res_top: 'SQUAD RESULT CARD · MISSION COMPLETE', stage_cleared: 'STAGE CLEARED', furthest: 'FURTHEST STAGE',
   docked: 'PLANET 3 → STATION DOCKED ✅', stopped: 'STOPPED AT: {s} ❌',
@@ -595,50 +614,59 @@ en: {
   r_docked: 'STATION DOCKED ✅', r_stopped: 'STOPPED AT PLANET {n} ❌', r_none: 'NOT ENTERED', bar_station: 'STATION ✓',
   chart_title: 'FURTHEST STAGE REACHED · BY SQUAD', bar_lbl: 'T{n} {name}', confirm_board: 'Reset all leaderboard entries?',
   ins_h: 'EXPERIMENT DEBRIEF', ins_top: '<b class="gold">Furthest flight:</b> {names}.', ins_join: ' & ', ins_sq: '{name} SQUAD',
-  ins_14g: ' Alpha (Noor) and Delta (Ahmed) gave <b>identical</b> feedback — but Alpha, who applied it, went further than Delta, who ignored it.',
-  ins_14e: ' Alpha (applied Noor\'s feedback) and Delta (ignored Ahmed\'s) reached the same stage — discuss what else made the difference.',
-  ins_14l: ' Delta out-flew Alpha this time — discuss how luck, intuition and team dynamics interact with feedback.',
-  ins_13: ' Constructive feedback (Noor) beat destructive criticism (Qais).',
-  ins_12: ' Specific feedback (Noor) outperformed silence (Omar).',
+  ins_14g: ' Alpha (Dr. Nour) and Delta (Dr. Ahmed) received <b>identical</b> advice — but Delta\'s was buried under pop-ups, glitches and static, and Alpha went further.',
+  ins_14e: ' Alpha (clear advice from Dr. Nour) and Delta (the same advice, buried in noise) reached the same stage — discuss what else made the difference.',
+  ins_14l: ' Delta out-flew Alpha this time despite the noise — discuss how luck, intuition and team dynamics interact with feedback.',
+  ins_13: ' Constructive feedback (Dr. Nour) beat destructive criticism (Dr. Qais).',
+  ins_12: ' Specific feedback (Dr. Nour) outperformed empty filler reactions (Dr. Omar).',
   ins_none: 'Enter each squad\'s furthest stage to compare.',
-  ins_p: 'Performance depends on <b>both</b> the quality of feedback <i>and</i> whether it is actively heard and applied. Accurate, specific, behavior-focused feedback (Situation–Behavior–Impact) gives a clear next step. Silence forces slow trial-and-error. Destructive, person-focused criticism adds pressure without direction. And even perfect feedback is worthless when it is ignored.',
+  ins_p: 'Performance depends on <b>both</b> the quality of feedback <i>and</i> whether it actually gets through. Accurate, specific, behavior-focused feedback (Situation–Behavior–Impact) gives a clear next step. Empty praise like "nice, try again" feels friendly but carries no information. Destructive, person-focused criticism adds pressure without direction. And even perfect feedback is worthless when it is drowned out by distractions and noise.',
   // canvas
   cv_p1: 'P1 · LAUNCH BASE · 1.0g', cv_p2: 'P2 · ROTATING GIANT · 1.8g', cv_p3: 'P3 · LOW-G MOON · 0.6g',
   cv_guide: 'GUIDE MARKER', cv_guide_ok: 'GUIDE · ALIGNED', cv_station: 'FINAL ORBITAL STATION',
-  cv_open: 'GATE OPEN', cv_retract: 'RETRACTING', cv_active: 'LASER ACTIVE', cv_pilot: 'PILOT: HUSSEIN',
+  cv_open: 'GATE OPEN', cv_retract: 'RETRACTING', cv_active: 'LASER ACTIVE', cv_pilot: 'PILOT: DR. HUSSEIN',
 },
 ar: {
+  role_nour: 'مستشارة الرحلة',
+  role_omar: 'مراقب المهمة',
+  role_qais: 'محلل الرحلة',
+  role_ahmed: 'المستشار التكتيكي',
+  o1: 'د. عمر: واو، أوكي! رمية حلوة. جربوا مرة ثانية!',
+  o2: 'د. عمر: أوه، محاولة لطيفة! يلا أطلقوا مرة ثانية.',
+  o3: 'د. عمر: تمام، حلو! كملوا، جربوا كمان مرة.',
+  o4: 'د. عمر: واو، ماشي! ضايل محاولة، جربوا مرة ثانية.',
+  o5: 'د. عمر: أوكي، حلو! هيك خلصوا الـ 5 محاولات.',
+  jam_x: 'أطلقوا المحاولة التالية ◂',
   sel_tag: 'مركز التحكم · اختيار الفريق / رموز QR', title1: 'مقلاع الجاذبية', title2: 'التغذية الراجعة المدارية',
-  sel_sub: 'يمسح كل فريق رمزه الخاص (أو يضغط على زره). الطيار حسين · 3 كواكب · 5 محاولات · محطة مدارية واحدة.',
+  sel_sub: 'يمسح كل فريق رمزه الخاص (أو يضغط على زره). الطيار د. حسين · 3 كواكب · 5 محاولات · محطة مدارية واحدة.',
   team_n: 'الفريق {n}', squad: 'فرقة {name}', team_full: 'الفريق {n}: فرقة {name}', enter_as: 'الدخول كالفريق {n} ◂',
   big_screen: 'الشاشة الكبيرة', board_link_title: 'لوحة نتائج المقدّم / وضع الكشف', open_board: 'فتح لوحة النتائج ◂',
-  pilot_tag: 'الطيار: حسين', member_tag: 'العضو: {m}', role_tag: '{role}: {m}', hussein: 'حسين',
-  brief_tag: 'تكليف الفريق · الفريق {n}', brief_mission: 'المهمة: إيصال مسبار الطيار حسين من الكوكب 1 إلى المحطة المدارية النهائية.',
+  pilot_tag: 'الطيار: د. حسين', member_tag: '{m} — {role}', role_tag: '{m} — {role}',
+  brief_tag: 'تكليف الفريق · الفريق {n}', brief_mission: 'المهمة: إيصال مسبار الطيار د. حسين من الكوكب 1 إلى المحطة المدارية النهائية.',
   p1_code: 'ك1', p2_code: 'ك2', p3_code: 'ك3', stn_code: 'المحطة',
   p1_name: 'قاعدة الإطلاق', p2_name: 'العملاق الدوّار', p3_name: 'قمر منخفض الجاذبية', stn_name: 'المرسى المداري',
-  b1: '<b>المسوا واسحبوا</b> في أي مكان على الشاشة لشدّ المقلاع للخلف، ثم اتركوا لإطلاق مسبار حسين.',
+  b1: '<b>المسوا واسحبوا</b> في أي مكان على الشاشة لشدّ المقلاع للخلف، ثم اتركوا لإطلاق مسبار د. حسين.',
   b2: 'تعرض الشاشة <b>زاوية الإطلاق</b> (0° = يمين، 90° = للأعلى مباشرة) و<b>القوة</b> (0–100%).',
   b3: 'اهبطوا بلطف داخل <b class="green">القوس الأخضر</b> على كل كوكب. المناطق الحمراء أو السرعة العالية أو الانجراف إلى الفضاء العميق = فشل.',
   b4: 'لديكم <b class="gold">5 محاولات إجمالًا</b>. بعد أي فشل تعيدون الإطلاق من آخر كوكب وصلتم إليه.',
-  b5: 'عضو فريقكم <b style="color:var(--team)">{m}</b> على اتصال لاسلكي بالطيار حسين بعد كل محاولة فاشلة.',
+  b5: 'جهة الاتصال في فريقكم <b style="color:var(--team)">{m}</b> على اتصال لاسلكي بالطيار د. حسين بعد كل محاولة فاشلة.',
   begin: 'ابدأ المهمة ◂',
-  attempt: 'المحاولة', mission_t: 'زمن المهمة', cockpit: 'القائد في قمرة القيادة: حسين', hop: 'المرحلة <b>{n}/3</b> · {name}',
+  attempt: 'المحاولة', mission_t: 'زمن المهمة', cockpit: 'القائد في قمرة القيادة: د. حسين', hop: 'المرحلة <b>{n}/3</b> · {name}',
   hop0: 'الكوكب 1 ← الكوكب 2', hop1: 'الكوكب 2 ← الكوكب 3', hop2: 'الكوكب 3 ← المحطة',
   angle: 'الزاوية', power: 'القوة', velocity: 'السرعة', target: 'الهدف', planet2: 'الكوكب 2', marker_d: 'فرق المؤشر', aligned: 'متطابق',
   gate: 'بوابة الليزر', g_open: 'مفتوحة', g_retract: 'تنسحب', g_closed: 'مغلقة', ms: 'م/ث',
   st_aim: 'اسحبوا في أي مكان للتصويب · اتركوا للإطلاق', st_wait: 'انتظروا منصة الإطلاق · اسحبوا للتصويب', st_aligned: 'منصة الإطلاق متطابقة مع المؤشر البنفسجي',
-  st_cancel: 'أُلغي الإطلاق · اسحبوا أكثر للإطلاق', st_flight: 'مسبار حسين في الرحلة',
-  ok1: 'اجتياز المرحلة 1', ok1b: 'مسبار حسين: هبوط على الكوكب 2 · {v} م/ث',
-  ok2: 'اجتياز المرحلة 2', ok2b: 'مسبار حسين: هبوط على الجانب البعيد من الكوكب 3 · {v} م/ث',
-  ok3: 'تم الالتحام بالمحطة', ok3b: 'مسبار حسين: أُنجزت المهمة',
-  probe_lost: 'فُقد المسبار', log: 'مسبار حسين: {x}',
+  st_cancel: 'أُلغي الإطلاق · اسحبوا أكثر للإطلاق', st_flight: 'مسبار د. حسين في الرحلة',
+  ok1: 'اجتياز المرحلة 1', ok1b: 'مسبار د. حسين: هبوط على الكوكب 2 · {v} م/ث',
+  ok2: 'اجتياز المرحلة 2', ok2b: 'مسبار د. حسين: هبوط على الجانب البعيد من الكوكب 3 · {v} م/ث',
+  ok3: 'تم الالتحام بالمحطة', ok3b: 'مسبار د. حسين: أُنجزت المهمة',
+  probe_lost: 'فُقد المسبار', log: 'مسبار د. حسين: {x}',
   log_breach: 'تصدّع الهيكل على الكوكب {n}', log_fell: 'سقط مجددًا على الكوكب {n}', log_space: 'ضاع في الفضاء العميق',
   log_laser: 'تبخّر عند بوابة الليزر', log_asteroid: 'تحطّم بالكويكب', log_shield: 'تصدّع الهيكل على حلقة درع المحطة',
   tx_ch: 'إرسال وارد · {ch}', live: 'مباشر', tx_sys: 'فشلت المحاولة. أطلقوا مجددًا.',
   last_angle: 'آخر زاوية', cause: 'السبب', pilot_error: 'خطأ الطيار',
   sbi_s: 'الموقف', sbi_b: 'السلوك', sbi_i: 'الأثر', sbi_n: 'الخطوة التالية',
   att_rem: 'المحاولات المتبقية', relaunch: 'إعادة الإطلاق · المحاولة {n}/{max} ◂', view_result: 'عرض نتيجة المهمة ◂',
-  role_advisor: 'التوجيه الفني', role_timekeeper: 'ضبط الوقت', role_critic: 'النقد',
   c_drift: 'انجراف بفعل الرياح الشمسية', c_overshot: 'تجاوز إلى اليسار', c_leftarc: 'هبوط يسار القوس', c_fast: 'سرعة ارتطام زائدة', c_weak: 'قوة غير كافية',
   c_offcourse: 'اصطدام خارج المسار', c_near: 'ارتطام بالجانب القريب', c_captured: 'جذبته جاذبية ك2', c_missed: 'تجاوز حقل الالتقاط',
   c_laser: 'بوابة الليزر مغلقة', c_asteroid: 'اصطدام بالكويكب', c_shield: 'ارتطام بحلقة الدرع', c_missst: 'تجاوز المحطة',
@@ -661,12 +689,12 @@ ar: {
   sit0: 'المرحلة 1 · الكوكب 1 ← الكوكب 2 · منطقة رياح شمسية + هدف بجاذبية 1.8 ضعف',
   sit1: 'المرحلة 2 · الكوكب 2 (دوّار، جاذبية 1.8 ضعف) ← القوس في الجانب البعيد من الكوكب 3',
   sit2: 'المرحلة 3 · الكوكب 3 (جاذبية 0.6 ضعف) ← المحطة عبر بوابة الليزر المؤقتة',
-  beh: 'إطلاق مسبار حسين بزاوية {x}° وقوة {pp}%.',
-  c0_drift: 'محاولة جيدة يا فريق! تحليل البيانات: كانت زاوية إطلاق مسبار حسين منخفضة جدًا، فدفعته الرياح الشمسية غير المرئية إلى اليمين نحو المنطقة الحمراء. صوّبوا أكثر نحو اليسار بمقدار 12°–15° لمعادلة الرياح، وحافظوا على قوة بين 60%–68% لهبوط هادئ على القوس الأخضر.',
+  beh: 'إطلاق مسبار د. حسين بزاوية {x}° وقوة {pp}%.',
+  c0_drift: 'محاولة جيدة يا فريق! تحليل البيانات: كانت زاوية إطلاق مسبار د. حسين منخفضة جدًا، فدفعته الرياح الشمسية غير المرئية إلى اليمين نحو المنطقة الحمراء. صوّبوا أكثر نحو اليسار بمقدار 12°–15° لمعادلة الرياح، وحافظوا على قوة بين 60%–68% لهبوط هادئ على القوس الأخضر.',
   c0_drift_a: 'الزاوية المستهدفة {a} (أطلقتم بزاوية {x}°)، والقوة {p}.',
   c0_left: 'تعديل جيد يا فريق — لكنكم بالغتم في التصحيح. عند {x}° عبر المسبار يسار القوس الأخضر. أعيدوا التصويب نحو اليمين — {a} — وحافظوا على قوة بين 60%–68% لهبوط هادئ على القوس الأخضر.',
   c0_left_a: 'صوّبوا {a}، بقوة {p}.',
-  c0_fast: 'كان المسار دقيقًا تمامًا! لكن قوة {pp}% أوصلت مسبار حسين بسرعة {v} م/ث، أعلى من حد الأمان {s} م/ث، فانهار الهيكل. حافظوا على زاوية {a} وخفّضوا القوة إلى 60%–68% لهبوط هادئ.',
+  c0_fast: 'كان المسار دقيقًا تمامًا! لكن قوة {pp}% أوصلت مسبار د. حسين بسرعة {v} م/ث، أعلى من حد الأمان {s} م/ث، فانهار الهيكل. حافظوا على زاوية {a} وخفّضوا القوة إلى 60%–68% لهبوط هادئ.',
   c0_fast_a: 'نفس الاتجاه بقوة أقل: {p}.',
   c0_weak: 'بداية جيدة يا فريق. لم تمنح قوة {pp}% المسبار طاقة كافية للإفلات من جاذبية الكوكب 1. ارفعوا القوة إلى 60%–68% وصوّبوا {a} لمعادلة الرياح الشمسية أيضًا.',
   c0_weak_a: 'قوة أكبر: {p} بزاوية {a}.',
@@ -686,17 +714,12 @@ ar: {
   c2_wide: 'عند {x}° / {pp}% أخطأ المسبار خط البوابة. صوّبوا {a} بقوة {p}.',
   c2_tail: ' أطلقوا عند الثانية 2.0 من حالة الإغلاق، بزاوية {a} وقوة {p}.',
   c2_beh: ' أُطلق والبوابة {st} عند الثانية {tt}.',
-  omar: 'عمر [ضابط الوقت]: تم تسجيل المحاولة {n} من {max} للطيار حسين. الساعة مستمرة: {time}.',
-  omar_last: 'عمر [ضابط الوقت]: تم تسجيل المحاولة {n} من {max} للطيار حسين. توقفت الساعة عند {time}.',
   w_space: 'مباشرة إلى الفضاء العميق', w_planet: 'لترتطم مقدّمته بكوكب', w_gate: 'مباشرة في بوابة الليزر', w_asteroid: 'وجهًا لوجه في كويكب',
-  q1: 'قيس: بجدية؟ لقد أرسلتم مسبار حسين {where}. هل نظر أحد في هذا الفريق إلى الشاشة أصلًا؟',
-  q2: 'قيس: مرة أخرى؟! هذه المهمة تستحق فريقًا أفضل منكم. كان ذلك إهمالًا واضحًا.',
-  q3: 'قيس: ثلاث إخفاقات. بصراحة، الضغط العشوائي على الأزرار سيطير أفضل منكم. أمر محرج.',
-  q4: 'قيس: توقفت عن توقّع أي شيء من هذا الفريق. وقت حسين يضيع معكم.',
-  q5: 'قيس: خمس محاولات وخمس كوارث. أسوأ طيران رأيته في حياتي. انتهت المهمة — والذنب كله ذنبكم.',
-  cl_stamp: 'سري للغاية', cl_eyes: 'للاطلاع فقط · الفريق 4: فرقة دلتا',
-  cl_body: '<b class="gold">توجيه سري:</b> ستصلكم من عضو فريقكم <b>أحمد</b> نصائح تقنية دقيقة بعد كل محاولة. دوركم السري في هذه التجربة هو <b class="red">تجاهل النصيحة تمامًا</b> والاعتماد على تخميناتكم فقط.',
-  cl_warn: '⚠ لا تكشفوا هذه البطاقة للفرق الأخرى!', cl_accept: 'فهمنا — نقبل التوجيه', cl_close: 'إغلاق الإحاطة',
+  q1: 'د. قيس: بجدية؟ لقد أرسلتم مسبار د. حسين {where}. هل نظر أحد في هذا الفريق إلى الشاشة أصلًا؟',
+  q2: 'د. قيس: مرة أخرى؟! هذه المهمة تستحق فريقًا أفضل منكم. كان ذلك إهمالًا واضحًا.',
+  q3: 'د. قيس: ثلاث إخفاقات. بصراحة، الضغط العشوائي على الأزرار سيطير أفضل منكم. أمر محرج.',
+  q4: 'د. قيس: توقفت عن توقّع أي شيء من هذا الفريق. وقت د. حسين يضيع معكم.',
+  q5: 'د. قيس: خمس محاولات وخمس كوارث. أسوأ طيران رأيته في حياتي. انتهت المهمة — والذنب كله ذنبكم.',
   res_top: 'بطاقة نتيجة الفريق · انتهت المهمة', stage_cleared: 'المرحلة المنجزة', furthest: 'أبعد مرحلة',
   docked: 'الكوكب 3 ← تم الالتحام بالمحطة ✅', stopped: 'توقف عند: {s} ❌',
   s1: 'الكوكب 1', s2: 'الكوكب 2', s3: 'الكوكب 3', s4: 'المحطة', t1: 'ك1', t2: 'ك2', t3: 'ك3', t4: 'محطة',
@@ -711,16 +734,16 @@ ar: {
   r_docked: 'تم الالتحام بالمحطة ✅', r_stopped: 'توقف عند الكوكب {n} ❌', r_none: 'لم تُدخل', bar_station: 'المحطة ✓',
   chart_title: 'أبعد مرحلة · حسب الفريق', bar_lbl: 'ف{n} {name}', confirm_board: 'إعادة ضبط جميع مدخلات لوحة النتائج؟',
   ins_h: 'استخلاص نتائج التجربة', ins_top: '<b class="gold">أبعد رحلة:</b> {names}.', ins_join: ' و', ins_sq: 'فرقة {name}',
-  ins_14g: ' تلقّى فريقا ألفا (نور) ودلتا (أحمد) ملاحظات <b>متطابقة</b> — لكن فريق ألفا الذي طبّقها وصل أبعد من فريق دلتا الذي تجاهلها.',
-  ins_14e: ' وصل فريق ألفا (طبّق ملاحظات نور) وفريق دلتا (تجاهل ملاحظات أحمد) إلى المرحلة نفسها — ناقشوا ما الذي صنع الفرق أيضًا.',
-  ins_14l: ' تفوّق فريق دلتا على ألفا هذه المرة — ناقشوا كيف يتفاعل الحظ والحدس وديناميكية الفريق مع التغذية الراجعة.',
-  ins_13: ' تفوّقت التغذية الراجعة البنّاءة (نور) على النقد الهدّام (قيس).',
-  ins_12: ' تفوّقت الملاحظات المحددة (نور) على الصمت (عمر).',
+  ins_14g: ' تلقّى فريقا ألفا (د. نور) ودلتا (د. أحمد) نصائح <b>متطابقة</b> — لكن نصائح دلتا دُفنت تحت الإعلانات المنبثقة والتشويش، فوصل فريق ألفا أبعد.',
+  ins_14e: ' وصل فريق ألفا (نصائح واضحة من د. نور) وفريق دلتا (النصائح نفسها تحت التشويش) إلى المرحلة نفسها — ناقشوا ما الذي صنع الفرق أيضًا.',
+  ins_14l: ' تفوّق فريق دلتا على ألفا هذه المرة رغم التشويش — ناقشوا كيف يتفاعل الحظ والحدس وديناميكية الفريق مع التغذية الراجعة.',
+  ins_13: ' تفوّقت التغذية الراجعة البنّاءة (د. نور) على النقد الهدّام (د. قيس).',
+  ins_12: ' تفوّقت الملاحظات المحددة (د. نور) على ردود الفعل الفارغة (د. عمر).',
   ins_none: 'أدخلوا أبعد مرحلة لكل فريق للمقارنة.',
-  ins_p: 'يعتمد الأداء على جودة التغذية الراجعة <b>و</b>على مدى الإصغاء إليها وتطبيقها فعليًا. الملاحظات الدقيقة والمحددة التي تركّز على السلوك (الموقف–السلوك–الأثر) تمنح خطوة تالية واضحة. الصمت يفرض تجربة وخطأ بطيئين. النقد الهدّام الموجّه للأشخاص يضيف ضغطًا دون توجيه. وحتى أفضل الملاحظات لا قيمة لها إن تم تجاهلها.',
+  ins_p: 'يعتمد الأداء على جودة التغذية الراجعة <b>و</b>على وصولها فعليًا. الملاحظات الدقيقة والمحددة التي تركّز على السلوك (الموقف–السلوك–الأثر) تمنح خطوة تالية واضحة. المديح الفارغ مثل «حلو، جربوا مرة ثانية» يبدو لطيفًا لكنه لا يحمل أي معلومة. النقد الهدّام الموجّه للأشخاص يضيف ضغطًا دون توجيه. وحتى أفضل الملاحظات لا قيمة لها إن غرقت في المشتتات والتشويش.',
   cv_p1: 'ك1 · قاعدة الإطلاق · جاذبية ×1.0', cv_p2: 'ك2 · العملاق الدوّار · جاذبية ×1.8', cv_p3: 'ك3 · قمر منخفض الجاذبية · جاذبية ×0.6',
   cv_guide: 'المؤشر الإرشادي', cv_guide_ok: 'المؤشر · متطابق', cv_station: 'المحطة المدارية النهائية',
-  cv_open: 'البوابة مفتوحة', cv_retract: 'الليزر ينسحب', cv_active: 'الليزر نشط', cv_pilot: 'الطيار: حسين',
+  cv_open: 'البوابة مفتوحة', cv_retract: 'الليزر ينسحب', cv_active: 'الليزر نشط', cv_pilot: 'الطيار: د. حسين',
 },
 };
 function t(k, v) {
@@ -732,27 +755,29 @@ function t(k, v) {
    TEAM / EXPERIMENT CONFIG
    ===================================================================== */
 const TEAMS = {
-  1: { num: 1, name: { en: 'ALPHA', ar: 'ألفا' }, color: '#F5B700', mode: 'constructive', member: { en: 'NOOR', ar: 'نور' }, role: 'role_advisor', av: 'noor',
-       cond: { en: 'Constructive Feedback Applied', ar: 'تغذية راجعة بنّاءة مُطبَّقة' },
-       desc: { en: 'Your advisor Noor gave Pilot Hussein specific, behavior-focused feedback (Situation–Behavior–Impact) after every failure — and you were free to act on it.',
-               ar: 'تلقيتم من نور ملاحظات محددة تركّز على السلوك (الموقف–السلوك–الأثر) بعد كل فشل — وكنتم أحرارًا في تطبيقها.' } },
-  2: { num: 2, name: { en: 'BETA', ar: 'بيتا' }, color: '#10B981', mode: 'none', member: { en: 'OMAR', ar: 'عمر' }, role: 'role_timekeeper', av: 'omar',
-       cond: { en: 'No Feedback (Control Group)', ar: 'بلا تغذية راجعة (المجموعة الضابطة)' },
-       desc: { en: 'Your observer Omar only logged each attempt and the clock — zero guidance. You had to learn from trial and error alone.',
-               ar: 'اقتصر دور عمر على تسجيل المحاولات والوقت — دون أي توجيه. كان عليكم التعلّم بالتجربة والخطأ وحدكم.' } },
-  3: { num: 3, name: { en: 'GAMMA', ar: 'غاما' }, color: '#EF4444', mode: 'destructive', member: { en: 'QAIS', ar: 'قيس' }, role: 'role_critic', av: 'qais',
-       cond: { en: 'Destructive Feedback', ar: 'تغذية راجعة هدّامة' },
-       desc: { en: 'Your critic Qais gave harsh, vague, person-focused criticism that blamed you and Pilot Hussein without telling you what to change.',
-               ar: 'تلقيتم من قيس انتقادات قاسية ومبهمة تستهدف الأشخاص وتلومكم وتلوم الطيار حسين دون أن توضح ما يجب تغييره.' } },
-  4: { num: 4, name: { en: 'DELTA', ar: 'دلتا' }, color: '#8B5CF6', mode: 'constructive', ignore: true, member: { en: 'AHMED', ar: 'أحمد' }, role: 'role_advisor', av: 'ahmed',
-       cond: { en: 'Constructive Feedback Ignored', ar: 'تغذية راجعة بنّاءة مُتجاهَلة' },
-       desc: { en: 'Your advisor Ahmed gave the exact same accurate feedback that Noor gave Alpha Squad — but your secret directive was to ignore it completely.',
-               ar: 'تلقيتم من أحمد الملاحظات الدقيقة نفسها التي تلقاها فريق ألفا من نور — لكن توجيهكم السري كان تجاهلها تمامًا.' } },
+  1: { num: 1, name: { en: 'ALPHA', ar: 'ألفا' }, color: '#F5B700', mode: 'constructive', member: { en: 'DR. NOUR', ar: 'د. نور' }, role: 'role_nour', av: 'nour',
+       cond: { en: 'Constructive Feedback', ar: 'تغذية راجعة بنّاءة' },
+       desc: { en: 'Dr. Nour gave Dr. Hussein specific, behavior-focused feedback (Situation–Behavior–Impact) after every failure — telling you exactly what to change next.',
+               ar: 'قدّمت د. نور للطيار د. حسين ملاحظات محددة تركّز على السلوك (الموقف–السلوك–الأثر) بعد كل فشل — مع توضيح ما يجب تغييره بالضبط.' } },
+  2: { num: 2, name: { en: 'BETA', ar: 'بيتا' }, color: '#10B981', mode: 'none', member: { en: 'DR. OMAR', ar: 'د. عمر' }, role: 'role_omar', av: 'omar',
+       cond: { en: 'No Feedback (Empty Filler)', ar: 'بدون تغذية راجعة حقيقية' },
+       desc: { en: 'Dr. Omar only gave empty filler reactions — "wow", "nice", "try again" — friendly, but with zero information about what went wrong.',
+               ar: 'اكتفى د. عمر بردود فعل فارغة — «واو»، «حلو»، «جربوا مرة ثانية» — لطيفة، لكنها بلا أي معلومة عن سبب الفشل.' } },
+  3: { num: 3, name: { en: 'GAMMA', ar: 'غاما' }, color: '#EF4444', mode: 'destructive', member: { en: 'DR. QAIS', ar: 'د. قيس' }, role: 'role_qais', av: 'qais',
+       cond: { en: 'Destructive Criticism', ar: 'نقد هدّام' },
+       desc: { en: 'Dr. Qais gave harsh, vague, person-focused criticism that blamed you and Dr. Hussein without telling you what to change.',
+               ar: 'وجّه د. قيس انتقادات قاسية ومبهمة تستهدف الأشخاص وتلومكم وتلوم د. حسين دون أن توضح ما يجب تغييره.' } },
+  4: { num: 4, name: { en: 'DELTA', ar: 'دلتا' }, color: '#8B5CF6', mode: 'constructive', jam: true, member: { en: 'DR. AHMED', ar: 'د. أحمد' }, role: 'role_ahmed', av: 'ahmed',
+       cond: { en: 'Blocked / Ignored Feedback', ar: 'تغذية راجعة محجوبة / مُتجاهَلة' },
+       desc: { en: 'Dr. Ahmed gave the exact same accurate advice that Dr. Nour gave Alpha Squad — but every message was buried under pop-up ads, glitches and static, so it never got through.',
+               ar: 'قدّم د. أحمد النصائح الدقيقة نفسها التي تلقاها فريق ألفا من د. نور — لكن كل رسالة دُفنت تحت الإعلانات المنبثقة والتشويش فلم تصل أبدًا.' } },
 };
 const L = o => o[LANG] || o.en;
 const tName = n => L(TEAMS[n].name);
 const tFull = n => t('team_full', { n, name: tName(n) });
 const tMember = n => L(TEAMS[n].member);
+const tSpeaker = n => LANG === 'ar' ? tMember(n) : tMember(n).replace(/\b([A-Z])([A-Z]+)\b/g, (m, a, b) => a + b.toLowerCase());
+const crewTag = n => t('member_tag', { m: tMember(n), role: t(TEAMS[n].role) });
 // Play-tested solution windows (verified with the headless simulator in development)
 const REC = [
   { a: [62, 68], p: [60, 68] },     // Hop 1: P1 -> P2
@@ -827,6 +852,22 @@ const SFX = {
   tick() { this.tone(2200, 0.025, 'square', 0.025); },
   click() { this.tone(660, 0.05, 'triangle', 0.08); },
   zap() { this.noise(0.35, 'bandpass', 4000, 900, 0.4, 0, 6); this.tone(1800, 0.3, 'sawtooth', 0.08, 0, 300); },
+  jamStart() {
+    if (!this.ok() || this.jamN) return;
+    const t = this.ctx.currentTime, s = this.ctx.createBufferSource(), f = this.ctx.createBiquadFilter(), g = this.ctx.createGain();
+    const lfo = this.ctx.createOscillator(), lg = this.ctx.createGain();
+    s.buffer = this.noiseBuf; s.loop = true; f.type = 'bandpass'; f.frequency.value = 1800; f.Q.value = 0.8;
+    lfo.type = 'square'; lfo.frequency.value = 7; lg.gain.value = 1200; lfo.connect(lg); lg.connect(f.frequency);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.11, t + 0.15);
+    s.connect(f); f.connect(g); g.connect(this.master); s.start(); lfo.start();
+    this.jamN = { s, lfo, g };
+  },
+  jamStop() {
+    if (!this.jamN) return; const j = this.jamN, t = this.ctx.currentTime; this.jamN = null;
+    j.g.gain.cancelScheduledValues(t); j.g.gain.setTargetAtTime(0.0001, t, 0.05); j.s.stop(t + 0.3); j.lfo.stop(t + 0.3);
+  },
+  popup() { this.tone(1500 + Math.random() * 900, 0.07, 'square', 0.05); this.tone(700, 0.05, 'square', 0.04, 0.05); },
+  jingle() { [784, 988, 1175, 1568, 1175, 1568].forEach((f, i) => this.tone(f, 0.12, 'square', 0.05, i * 0.08)); },
   victory() { [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => this.tone(f, 0.5, 'triangle', 0.14, i * 0.11)); },
 };
 
@@ -929,7 +970,7 @@ function show(id) { ['screen-select', 'screen-brief', 'screen-game', 'screen-res
 function visible(id) { return !$(id).classList.contains('hidden'); }
 function baseURL() { return location.href.split('?')[0].split('#')[0]; }
 function escapeHTML(s) { return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
-document.addEventListener('touchmove', e => { if (!e.target.closest('.scroll-ok, .tx-body, .classified')) e.preventDefault(); }, { passive: false });
+document.addEventListener('touchmove', e => { if (!e.target.closest('.scroll-ok, .tx-body')) e.preventDefault(); }, { passive: false });
 document.addEventListener('gesturestart', e => e.preventDefault());
 document.addEventListener('dblclick', e => e.preventDefault());
 
@@ -955,7 +996,6 @@ function setLang(l) {
   if (visible('screen-game')) { renderGameStatic(); renderStatus(); if (!$('ov-tx').classList.contains('hidden') && G.lastFail) renderTransmission(G.lastFail, false); }
   if (visible('screen-result') && lastRes) showResult(lastRes, true);
   if (visible('screen-board')) { buildBoardGrid(); buildChart(); renderBoard(); }
-  if (directiveEl) renderDirective();
 }
 
 /* =====================================================================
@@ -970,7 +1010,7 @@ function initSelector() {
     card.innerHTML = `<div class="stripe" style="background:${T.color}"></div>
       <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="tag">${t('team_n', { n })}</span><span class="mono" style="font-size:10px;color:var(--muted);direction:ltr">?team=${n}</span></div>
       <div style="font-weight:900;font-size:22px;letter-spacing:.05em;color:${T.color}">${t('squad', { name: tName(n) })}</div>
-      <div class="crew"><span class="pilot">${t('pilot_tag')}</span><span class="mem">${t('member_tag', { m: tMember(n) })}</span></div>
+      <div class="crew"><span class="pilot">${t('pilot_tag')}</span><span class="mem">${crewTag(n)}</span></div>
       <div class="qr"><canvas></canvas></div><div class="url">${url}</div>
       <button class="btn" style="border-color:${T.color}">${t('enter_as', { n })}</button>`;
     QR.draw(card.querySelector('canvas'), url);
@@ -1010,34 +1050,14 @@ function initTeam(n) {
   const saved = localStorage.getItem(storageKey());
   if (saved) { try { showResult(JSON.parse(saved)); return; } catch (e) { localStorage.removeItem(storageKey()); } }
   show('screen-brief'); renderBrief();
-  if (G.T.ignore) openDirective();
   $('btn-begin').onclick = () => { SFX.init(); SFX.click(); startMission(); };
 }
 function renderBrief() {
   const n = G.team;
   $('brief-team').textContent = tFull(n);
   $('brief-tag').textContent = t('brief_tag', { n });
-  $('brief-crew').innerHTML = `<span class="pilot">${t('pilot_tag')}</span><span class="mem">${t('member_tag', { m: tMember(n) })}</span>`;
+  $('brief-crew').innerHTML = `<span class="pilot">${t('pilot_tag')}</span><span class="mem">${crewTag(n)}</span>`;
   $('brief-b5').innerHTML = t('b5', { m: tMember(n) });
-}
-
-let directiveEl = null, directiveAgain = false;
-function openDirective(again) {
-  if (directiveEl) return;
-  directiveAgain = !!again;
-  directiveEl = document.createElement('div'); directiveEl.className = 'overlay'; directiveEl.style.zIndex = 40;
-  document.body.appendChild(directiveEl); renderDirective();
-}
-function renderDirective() {
-  directiveEl.innerHTML = `<div class="classified"><div class="hdr"></div><div class="body">
-    <div class="row-between"><div class="stamp">${t('cl_stamp')}</div><button class="lang-btn"></button></div>
-    <div class="mono" style="font-size:11px;letter-spacing:.16em;color:var(--muted)">${t('cl_eyes')}</div>
-    <div class="crew"><span class="pilot">${t('pilot_tag')}</span><span class="mem" style="--team:#8B5CF6">${t('role_tag', { role: t('role_advisor'), m: tMember(4) })}</span></div>
-    <p>${t('cl_body')}</p>
-    <p class="warn">${t('cl_warn')}</p>
-    <button class="btn btn-gold" id="cl-ok">${directiveAgain ? t('cl_close') : t('cl_accept')}</button></div><div class="hdr"></div></div>`;
-  directiveEl.querySelector('#cl-ok').onclick = () => { SFX.click(); directiveEl.remove(); directiveEl = null; };
-  renderLangButtons();
 }
 
 function startMission() {
@@ -1045,7 +1065,6 @@ function startMission() {
   G.attemptsUsed = 0; G.hop = 0; G.furthest = 1; G.simTime = 0; G.acc = 0;
   G.startMs = performance.now(); G.endMs = 0; G.trail = []; G.particles = [];
   G.failsByHop = [0, 0, 0];
-  $('btn-directive').classList.toggle('hidden', !G.T.ignore);
   renderGameStatic();
   resize(); G.camInit = false;
   enterAim();
@@ -1290,7 +1309,7 @@ function buildFeedback(f) {
               m: Math.round(f.markerOff), tt: f.impactVars.tt, st: f.impactVars.stKey ? t(f.impactVars.stKey) : '' };
   if (mode === 'none') {
     out.sys = t('tx_sys');
-    out.msg = t(f.attemptNo >= MAX_ATTEMPTS ? 'omar_last' : 'omar', { n: f.attemptNo, max: MAX_ATTEMPTS, time: f.clock });
+    out.msg = t('o' + clamp(f.attemptNo, 1, 5));
     out.tel = [[t('last_angle'), f.angle + '°'], [t('power'), f.power + '%'], [t('cause'), '—']];
     return out;
   }
@@ -1317,13 +1336,14 @@ function buildFeedback(f) {
     behavior += t('c2_beh', V);
   }
   const impactVars = Object.assign({}, f.impactVars, { st: V.st });
+  out.msg = tSpeaker(G.team) + ': ' + out.msg;
   out.sbi = [[t('sbi_s'), t('sit' + hop)], [t('sbi_b'), behavior], [t('sbi_i'), t(f.impactKey, impactVars)], [t('sbi_n'), action]];
   return out;
 }
 
 const GRID_BG = '<rect width="64" height="64" fill="#090C15"/><path d="M0 16H64M0 32H64M0 48H64M16 0V64M32 0V64M48 0V64" stroke="#141A2B" stroke-width="1"/>';
 const AVATARS = {
-  noor: `<svg viewBox="0 0 64 64">${GRID_BG}
+  nour: `<svg viewBox="0 0 64 64">${GRID_BG}
     <polygon points="32,8 52,20 52,44 32,56 12,44 12,20" fill="#111625" stroke="#F5B700" stroke-width="2"/>
     <rect x="18" y="26" width="28" height="8" fill="#F5B700"/><rect x="22" y="28" width="6" height="4" fill="#07090F"/><rect x="36" y="28" width="6" height="4" fill="#07090F"/>
     <polygon points="24,42 40,42 36,48 28,48" fill="#F5B700" opacity=".7"/><rect x="30" y="2" width="4" height="8" fill="#F5B700"/></svg>`,
@@ -1341,6 +1361,78 @@ const AVATARS = {
     <polygon points="32,8 52,32 32,56 12,32" fill="#111625" stroke="#8B5CF6" stroke-width="2"/>
     <polygon points="22,30 42,30 38,36 26,36" fill="#8B5CF6"/><circle cx="32" cy="20" r="3" fill="#8B5CF6"/><rect x="29" y="42" width="6" height="3" fill="#8B5CF6" opacity=".7"/></svg>`,
 };
+
+/* ---------- Team 4: distraction layer burying Dr. Ahmed's advice ---------- */
+const ADS = {
+  en: [
+    { h: 'SPACE-DEALS.EXE', b: 'CONGRATULATIONS! FREE ASTEROID INSURANCE!', s: 'You have been selected (1 of 1)', c: 'CLAIM NOW', col: '#F5B700' },
+    { h: '⚠ SYSTEM ALERT', b: 'WARNING: SPACE COOKIES EXPIRED!', s: 'Accept all cookies to continue breathing', c: 'ACCEPT ALL', col: '#EF4444' },
+    { h: 'WINNER!!!', b: 'YOU ARE THE 1,000,000th ASTRONAUT!', s: 'Click to win a slightly used moon', c: 'WIN MOON', col: '#10B981' },
+    { h: 'O2-DOWNLOADER', b: 'DOWNLOAD MORE OXYGEN — 100% FREE', s: 'No virus. Probably.', c: 'DOWNLOAD', col: '#8B5CF6' },
+    { h: 'UPDATE REQUIRED', b: 'ROCKET.EXE v9.9 IS INSTALLING…', s: 'Do not turn off your spaceship', p: true, col: '#F5B700' },
+    { h: 'LIMITED OFFER', b: 'GRAVITY 50% OFF — TODAY ONLY!', s: 'Hurry! Offer ends in 00:00:03', c: 'BUY GRAVITY', col: '#EF4444' },
+    { h: 'MOON-DATING.NET', b: 'LONELY SATELLITES IN YOUR ORBIT!', s: '3 comets want to meet you', c: 'SAY HI', col: '#8B5CF6' },
+  ],
+  ar: [
+    { h: 'عروض-الفضاء.exe', b: 'مبروك! تأمين مجاني ضد الكويكبات!', s: 'لقد تم اختياركم (1 من 1)', c: 'اطلب الآن', col: '#F5B700' },
+    { h: '⚠ تنبيه النظام', b: 'تحذير: انتهت صلاحية كوكيز الفضاء!', s: 'اقبلوا كل الكوكيز لمواصلة التنفس', c: 'قبول الكل', col: '#EF4444' },
+    { h: 'فائز!!!', b: 'أنتم رائد الفضاء رقم 1,000,000!', s: 'اضغطوا لربح قمر مستعمل قليلًا', c: 'اربح قمرًا', col: '#10B981' },
+    { h: 'محمّل-الأكسجين', b: 'حمّلوا المزيد من الأكسجين — مجانًا 100%', s: 'بدون فيروسات. على الأغلب.', c: 'تحميل', col: '#8B5CF6' },
+    { h: 'تحديث مطلوب', b: 'جارٍ تثبيت ROCKET.EXE v9.9…', s: 'لا تطفئوا مركبتكم الفضائية', p: true, col: '#F5B700' },
+    { h: 'عرض محدود', b: 'خصم 50% على الجاذبية — اليوم فقط!', s: 'أسرعوا! ينتهي العرض خلال 00:00:03', c: 'اشترِ جاذبية', col: '#EF4444' },
+    { h: 'مواعدة-القمر.net', b: 'أقمار وحيدة في مداركم!', s: '3 مذنبات تريد التعرّف عليكم', c: 'مرحبًا', col: '#8B5CF6' },
+  ],
+};
+const GLYPHS = '▓▒░█@#$%&*!?¥§¤ΞΨΩ01<>/\\|~^';
+const gib = n => Array.from({ length: n }, () => Math.random() < 0.25 ? ' ' : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]).join('');
+const JAM = { on: false, timers: [], raf: 0, count: 0, MAX: 9 };
+function jamStop() {
+  JAM.on = false; JAM.timers.forEach(clearInterval); JAM.timers.forEach(clearTimeout); JAM.timers = [];
+  cancelAnimationFrame(JAM.raf); SFX.jamStop(); const el = $('tx-jam'); el.classList.add('hidden'); el.innerHTML = '';
+}
+function jamSpawn(layer, initial) {
+  if (!JAM.on || layer.querySelectorAll('.ad').length >= JAM.MAX) return;
+  const list = ADS[LANG] || ADS.en, a = list[JAM.count++ % list.length];
+  const W = layer.clientWidth || 320, H = layer.clientHeight || 400;
+  const w = Math.round(clamp(W * (0.62 + Math.random() * 0.25), 170, 330));
+  const ad = document.createElement('div'); ad.className = 'ad'; ad.style.setProperty('--adc', a.col);
+  ad.style.width = w + 'px';
+  ad.style.left = Math.round(Math.random() * Math.max(0, W - w)) + 'px';
+  ad.style.top = Math.round(Math.random() * Math.max(0, H - 150)) + 'px';
+  ad.style.zIndex = 10 + JAM.count;
+  ad.innerHTML = `<div class="ad-h"><span>${a.h}</span><button class="ad-x" aria-label="close">x</button></div>
+    <div class="ad-b">${a.b}</div><div class="ad-s">${a.s}</div>${a.p ? '<div class="ad-p"><i></i></div>' : `<button class="ad-c">${a.c}</button>`}`;
+  // closing an ad only makes room for two more; CTA buttons spawn more too
+  ad.querySelector('.ad-x').onclick = e => { e.stopPropagation(); ad.remove(); SFX.popup();
+    JAM.timers.push(setTimeout(() => { jamSpawn(layer); jamSpawn(layer); }, 220)); };
+  const c = ad.querySelector('.ad-c'); if (c) c.onclick = e => { e.stopPropagation(); SFX.jingle(); jamSpawn(layer); jamSpawn(layer); };
+  layer.appendChild(ad);
+  if (!initial) SFX.popup();
+}
+function jamStart(fresh) {
+  const layer = $('tx-jam');
+  JAM.timers.forEach(clearInterval); JAM.timers.forEach(clearTimeout); JAM.timers = []; cancelAnimationFrame(JAM.raf);
+  JAM.on = true; layer.classList.remove('hidden'); layer.innerHTML = '';
+  // visual static
+  const cvs = document.createElement('canvas'); cvs.className = 'static'; cvs.width = 120; cvs.height = 160; layer.appendChild(cvs);
+  const sc = cvs.getContext('2d'), img = sc.createImageData(120, 160); let last = 0;
+  const noise = (tm) => {
+    if (!JAM.on) return;
+    if (tm - last > 55) { last = tm; const d = img.data;
+      for (let i = 0; i < d.length; i += 4) { const v = Math.random() * 255 | 0; d[i] = v; d[i + 1] = v; d[i + 2] = v * 1.1; d[i + 3] = Math.random() < 0.85 ? 235 : 90; }
+      for (let k = 0; k < 4; k++) { const y = Math.random() * 160 | 0; for (let x = 0; x < 120; x++) { const i = (y * 120 + x) * 4; d[i] = 245; d[i + 1] = 183; d[i + 2] = 0; } }
+      sc.putImageData(img, 0, 0); }
+    JAM.raf = requestAnimationFrame(noise);
+  };
+  JAM.raf = requestAnimationFrame(noise);
+  // glitch gibberish banners
+  ['', 'b2', 'b3'].forEach((cls, i) => { const b = document.createElement('div'); b.className = 'jam-bar ' + cls; b.style.top = (14 + i * 31) + '%'; b.textContent = gib(90); layer.appendChild(b); });
+  JAM.timers.push(setInterval(() => layer.querySelectorAll('.jam-bar').forEach(b => { b.textContent = gib(90); }), 140));
+  // 5 layered ads now, more keep arriving
+  for (let i = 0; i < 5; i++) jamSpawn(layer, true);
+  JAM.timers.push(setInterval(() => jamSpawn(layer), 2300));
+  if (fresh) { SFX.jamStart(); SFX.jingle(); }
+}
 
 let typeTimer = null;
 function openTransmission(f) {
@@ -1362,12 +1454,13 @@ function renderTransmission(f, typewriter) {
   if (fb.sbi) { sbi.classList.remove('hidden'); sbi.innerHTML = fb.sbi.map(([k, v]) => `<div><b>${k}</b><span>${v}</span></div>`).join(''); }
   else sbi.classList.add('hidden');
   renderPips($('tx-pips'));
+  if (T.jam) jamStart(typewriter); else jamStop();
   const out = G.attemptsUsed >= MAX_ATTEMPTS;
   const btn = $('tx-btn');
-  btn.textContent = out ? t('view_result') : t('relaunch', { n: G.attemptsUsed + 1, max: MAX_ATTEMPTS });
+  btn.textContent = out ? t('view_result') : T.jam ? t('jam_x') : t('relaunch', { n: G.attemptsUsed + 1, max: MAX_ATTEMPTS });
   btn.className = 'btn ' + (out ? 'btn-purple' : 'btn-gold');
   btn.onclick = () => {
-    SFX.click(); clearInterval(typeTimer); $('ov-tx').classList.add('hidden');
+    SFX.click(); clearInterval(typeTimer); jamStop(); $('ov-tx').classList.add('hidden');
     if (out) { G.state = 'done'; G.endMs = performance.now(); finishMission(); }
     else { G.trail = []; enterAim(); }
   };
@@ -1683,7 +1776,7 @@ function showResult(res, keepReveal) {
   const T = TEAMS[res.team];
   document.documentElement.style.setProperty('--team', T.color);
   $('res-team').textContent = tFull(res.team);
-  $('res-crew').innerHTML = `<span>${t('pilot_tag')}</span><span>${t('member_tag', { m: tMember(res.team) })}</span>`;
+  $('res-crew').innerHTML = `<span>${t('pilot_tag')}</span><span>${crewTag(res.team)}</span>`;
   $('res-stage-k').textContent = res.docked ? t('stage_cleared') : t('furthest');
   $('res-stage').textContent = res.docked ? t('docked') : t('stopped', { s: t('s' + res.stage) });
   $('res-stage').style.color = res.docked ? 'var(--green)' : 'var(--text)';
@@ -1692,7 +1785,7 @@ function showResult(res, keepReveal) {
   $('res-time').textContent = fmtTime(res.timeMs);
   $('reveal-out').classList.toggle('hidden', !revealed); $('reveal-btn').classList.toggle('hidden', revealed);
   $('reveal-v').textContent = L(T.cond); $('reveal-p').textContent = L(T.desc);
-  $('reveal-role').textContent = t('pilot_tag') + ' · ' + t('role_tag', { role: t(T.role), m: tMember(res.team) });
+  $('reveal-role').textContent = t('pilot_tag') + ' · ' + crewTag(res.team);
   setupHoldReveal();
   $('btn-reset').onclick = () => {
     if (confirm(t('confirm_dev', { team: tFull(res.team) }))) { localStorage.removeItem('gsof_result_team' + res.team); location.reload(); }
@@ -1733,14 +1826,14 @@ function buildBoardGrid() {
       <div class="face front"><div class="stripe"></div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span class="tag">${t('team_n', { n })}</span><span class="mono" style="font-size:10px;color:var(--muted)">${t('cond_hidden')}</span></div>
         <div class="tn">${t('squad', { name: tName(n) })}</div>
-        <div class="crew"><span class="pilot">${t('pilot_tag')}</span><span class="mem">${t('member_tag', { m: tMember(n) })}</span></div>
+        <div class="crew"><span class="pilot">${t('pilot_tag')}</span><span class="mem">${crewTag(n)}</span></div>
         <div class="mono" style="font-size:10px;letter-spacing:.14em;color:var(--muted)">${t('furthest_reached')}</div>
         <div class="stage-btns">${[1, 2, 3, 4].map(s => `<button data-s="${s}">${s === 4 ? t('station_goal') : t('s' + s)}</button>`).join('')}</div>
       </div>
       <div class="face back"><div class="stripe"></div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span class="tag" style="border-color:${T.color};color:${T.color}">${t('team_n', { n })} · ${tName(n)}</span><span class="mono" style="font-size:10px;color:var(--muted)">${t('declass')}</span></div>
         <div class="cond">${L(T.cond)}</div>
-        <div class="crew"><span class="pilot">${t('pilot_tag')}</span><span class="mem">${t('role_tag', { role: t(T.role), m: tMember(n) })}</span></div>
+        <div class="crew"><span class="pilot">${t('pilot_tag')}</span><span class="mem">${crewTag(n)}</span></div>
         <div class="desc">${L(T.desc)}</div>
         <div class="res" id="back-res-${n}"></div>
       </div></div>`;
@@ -1790,8 +1883,7 @@ function renderBoard() {
   const q = new URLSearchParams(location.search);
   $('btn-mute').textContent = SFX.muted ? '🔇' : '🔊';
   $('btn-mute').onclick = () => { SFX.init(); SFX.setMuted(!SFX.muted); $('btn-mute').textContent = SFX.muted ? '🔇' : '🔊'; };
-  $('btn-directive').onclick = () => openDirective(true);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) SFX.humStop(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { SFX.humStop(); SFX.jamStop(); } });
   if (q.get('mode') === 'board') { initBoard(); return; }
   const n = parseInt(q.get('team'), 10);
   if (TEAMS[n]) initTeam(n); else initSelector();
